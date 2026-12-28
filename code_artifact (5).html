@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>店舖包裝落貨表 | 烘焙店物料管理</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            bakery: {
+              bg: '#FAF6F1',
+              surface: '#FFFFFF',
+              brown: '#3E2723',
+              brownLight: '#5D4037',
+              accent: '#D97706',
+              accentHover: '#B45309',
+              cream: '#F3ECE2',
+              border: '#E6DDD3',
+              muted: '#8D7B71'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF6F1;
+      color: #3E2723;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* 隱藏數字輸入框預設上下箭頭 */
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-enter {
+      animation: slideUpFade 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col pb-32">
+
+  <!-- 頂部固定導覽列 -->
+  <header class="sticky top-0 z-30 bg-bakery-brown text-white shadow-md">
+    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-bakery-accent flex items-center justify-center shadow-inner">
+          <i class="fa-solid fa-box-open text-white text-lg"></i>
+        </div>
+        <div>
+          <h1 class="text-base font-bold leading-tight tracking-wide">店舖包裝落貨表</h1>
+          <p class="text-[11px] text-amber-200/90 flex items-center gap-1.5">
+            <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-amber-300 inline-block"></span>
+            <span id="cloudStatusText">連線雲端中...</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="openSettingsBtn" type="button" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 transition flex items-center gap-1.5 text-sm font-medium" title="Google Sheets 設定">
+          <i class="fa-solid fa-gear"></i>
+          <span class="hidden sm:inline">設定</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 分頁切換標籤 -->
+    <div class="max-w-2xl mx-auto px-4 flex border-t border-white/10">
+      <button id="tabOrderBtn" type="button" class="flex-1 py-2.5 text-sm font-semibold border-b-2 border-bakery-accent text-amber-200 transition flex items-center justify-center gap-2">
+        <i class="fa-solid fa-clipboard-list"></i> 填寫店舖包裝落貨表
+      </button>
+      <button id="tabHistoryBtn" type="button" class="flex-1 py-2.5 text-sm font-medium border-b-2 border-transparent text-white/70 hover:text-white transition flex items-center justify-center gap-2">
+        <i class="fa-solid fa-chart-column"></i> 歷史紀錄與統計
+        <span id="historyCountBadge" class="hidden text-[11px] bg-bakery-accent text-white px-1.5 py-0.5 rounded-full leading-none">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 主內容區域 -->
+  <main class="flex-1 max-w-2xl w-full mx-auto px-3 sm:px-4 pt-4">
+
+    <!-- ==================== 分頁一：填寫店舖包裝落貨表 ==================== -->
+    <section id="orderSection" class="space-y-4">
+
+      <!-- 基本資料卡片 -->
+      <div class="bg-bakery-surface rounded-2xl p-4 shadow-sm border border-bakery-border space-y-4">
+        <div class="flex items-center justify-between border-b border-bakery-cream pb-2.5">
+          <h2 class="text-sm font-bold text-bakery-brown flex items-center gap-2">
+            <i class="fa-solid fa-store text-bakery-accent"></i> 基本資料
+          </h2>
+          <button id="clearFormBtn" type="button" class="text-xs font-medium text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100 px-2.5 py-1.5 rounded-lg transition flex items-center gap-1">
+            <i class="fa-solid fa-rotate-left"></i> 清空重填
+          </button>
+        </div>
+
+        <!-- 分店切換按鈕 -->
+        <div>
+          <label class="block text-xs font-semibold text-bakery-muted mb-1.5">分店 <span class="text-red-500">*</span></label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-branch="九龍城" class="branch-btn py-2.5 px-3 rounded-xl border-2 font-bold text-sm transition flex items-center justify-center gap-2 border-bakery-accent bg-amber-50 text-bakery-brown shadow-sm">
+              <i class="fa-solid fa-location-dot text-bakery-accent"></i> 九龍城
+            </button>
+            <button type="button" data-branch="上環" class="branch-btn py-2.5 px-3 rounded-xl border-2 font-semibold text-sm transition flex items-center justify-center gap-2 border-bakery-border bg-white text-bakery-muted hover:bg-bakery-cream/50">
+              <i class="fa-solid fa-location-dot"></i> 上環
+            </button>
+          </div>
+        </div>
+
+        <!-- 日期與同事 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="orderDate" class="block text-xs font-semibold text-bakery-muted mb-1">落貨日子 <span class="text-red-500">*</span></label>
+            <input type="date" id="orderDate" class="w-full rounded-xl border border-bakery-border bg-bakery-bg/50 px-3 py-2.5 text-sm font-medium text-bakery-brown focus:outline-none focus:ring-2 focus:ring-bakery-accent/50 focus:border-bakery-accent transition" />
+          </div>
+          <div>
+            <label for="staffName" class="block text-xs font-semibold text-bakery-muted mb-1">落貨同事</label>
+            <input type="text" id="staffName" placeholder="例如：阿明 / 陳小姐" class="w-full rounded-xl border border-bakery-border bg-bakery-bg/50 px-3 py-2.5 text-sm font-medium text-bakery-brown placeholder:text-bakery-muted/60 focus:outline-none focus:ring-2 focus:ring-bakery-accent/50 focus:border-bakery-accent transition" />
+          </div>
+        </div>
+
+        <!-- 備註 -->
+        <div>
+          <label for="orderNotes" class="block text-xs font-semibold text-bakery-muted mb-1">備註</label>
+          <textarea id="orderNotes" rows="2" placeholder="填寫特別要求、急單或其他備註..." class="w-full rounded-xl border border-bakery-border bg-bakery-bg/50 px-3 py-2 text-sm text-bakery-brown placeholder:text-bakery-muted/60 focus:outline-none focus:ring-2 focus:ring-bakery-accent/50 focus:border-bakery-accent transition resize-none"></textarea>
+        </div>
+      </div>
+
+      <!-- 貨品分類快速跳轉 -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <span class="text-xs font-semibold text-bakery-muted shrink-0"><i class="fa-solid fa-bolt text-bakery-accent mr-1"></i>分類：</span>
+        <button type="button" onclick="scrollToCategory('cat-bags')" class="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-full bg-white border border-bakery-border text-bakery-brown hover:border-bakery-accent transition shadow-sm">
+          🛍️ 紙/膠袋 (7)
+        </button>
+        <button type="button" onclick="scrollToCategory('cat-boxes')" class="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-full bg-white border border-bakery-border text-bakery-brown hover:border-bakery-accent transition shadow-sm">
+          📦 紙盒 (6)
+        </button>
+        <button type="button" onclick="scrollToCategory('cat-others')" class="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-full bg-white border border-bakery-border text-bakery-brown hover:border-bakery-accent transition shadow-sm">
+          🧻 其他 (6)
+        </button>
+      </div>
+
+      <!-- 貨品清單容器 (由 JS 動態渲染) -->
+      <div id="categoriesContainer" class="space-y-4"></div>
+
+    </section>
+
+    <!-- ==================== 分頁二：歷史紀錄與統計 ==================== -->
+    <section id="historySection" class="hidden space-y-4">
+
+      <!-- 篩選與匯出卡片 -->
+      <div class="bg-bakery-surface rounded-2xl p-4 shadow-sm border border-bakery-border space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold text-bakery-brown flex items-center gap-2">
+            <i class="fa-solid fa-clock-rotate-left text-bakery-accent"></i> 店舖包裝落貨表紀錄
+          </h2>
+          <button id="exportCsvBtn" type="button" class="text-xs font-bold bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 shadow-sm">
+            <i class="fa-solid fa-file-csv text-sm"></i> 匯出 CSV (Google Sheet)
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label for="filterBranch" class="block text-[11px] font-semibold text-bakery-muted mb-1">篩選分店</label>
+            <select id="filterBranch" class="w-full rounded-xl border border-bakery-border bg-bakery-bg/50 px-2.5 py-2 text-sm text-bakery-brown focus:outline-none focus:ring-2 focus:ring-bakery-accent/50">
+              <option value="ALL">全部分店</option>
+              <option value="九龍城">九龍城</option>
+              <option value="上環">上環</option>
+            </select>
+          </div>
+          <div>
+            <label for="filterDate" class="block text-[11px] font-semibold text-bakery-muted mb-1">篩選日期</label>
+            <input type="date" id="filterDate" class="w-full rounded-xl border border-bakery-border bg-bakery-bg/50 px-2.5 py-2 text-sm text-bakery-brown focus:outline-none focus:ring-2 focus:ring-bakery-accent/50" />
+          </div>
+          <div class="col-span-2 sm:col-span-1 flex items-end">
+            <button id="resetFilterBtn" type="button" class="w-full py-2 px-3 rounded-xl border border-bakery-border bg-bakery-cream/70 hover:bg-bakery-cream text-xs font-semibold text-bakery-brown transition">
+              清除篩選
+            </button>
+          </div>
+        </div>
+
+        <!-- 簡單統計摘要 -->
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <div class="bg-amber-50/80 border border-amber-200/70 rounded-xl p-2.5 text-center">
+            <p class="text-[11px] text-bakery-muted font-medium">篩選紀錄筆數</p>
+            <p id="statRecordsCount" class="text-lg font-bold text-bakery-brown">0</p>
+          </div>
+          <div class="bg-amber-50/80 border border-amber-200/70 rounded-xl p-2.5 text-center">
+            <p class="text-[11px] text-bakery-muted font-medium">累計落貨總數量</p>
+            <p id="statTotalUnits" class="text-lg font-bold text-bakery-accent">0</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 紀錄列表 -->
+      <div id="historyList" class="space-y-3 pb-8">
+        <div class="text-center py-10 text-bakery-muted text-sm bg-white rounded-2xl border border-bakery-border">
+          <i class="fa-solid fa-spinner fa-spin text-xl mb-2 text-bakery-accent"></i>
+          <p>正在讀取雲端紀錄...</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 底部固定操作欄 (僅在落貨表分頁顯示) -->
+  <footer id="stickyActionBar" class="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-bakery-border shadow-[0_-4px_20px_rgba(62,39,35,0.08)]">
+    <div class="max-w-2xl mx-auto px-3 sm:px-4 py-2.5 space-y-2">
+      <!-- 已選摘要列 -->
+      <div class="flex items-center justify-between text-xs px-0.5">
+        <div class="flex items-center gap-3">
+          <span class="font-medium text-bakery-muted">已選品項：<strong id="summaryItemCount" class="text-bakery-brown text-sm">0</strong> 項</span>
+          <span class="font-medium text-bakery-muted">總數量：<strong id="summaryTotalQty" class="text-bakery-accent text-sm">0</strong></span>
+        </div>
+        <button id="copyTextBtn" type="button" class="text-bakery-brownLight hover:text-bakery-brown font-semibold flex items-center gap-1 py-1 px-2 rounded-lg hover:bg-bakery-cream transition">
+          <i class="fa-regular fa-copy"></i> 複製文字
+        </button>
+      </div>
+
+      <!-- 主要動作按鈕 -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="whatsappBtn" type="button" class="py-3 px-3 rounded-xl bg-[#25D366] hover:bg-[#1ebe5a] active:scale-[0.98] text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+          <i class="fa-brands fa-whatsapp text-lg"></i> 發送 WhatsApp
+        </button>
+        <button id="uploadCloudBtn" type="button" class="py-3 px-3 rounded-xl bg-bakery-brown hover:bg-bakery-brownLight active:scale-[0.98] text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-cloud-arrow-up"></i> 上傳雲端並紀錄
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 設定彈窗 (Google Sheets Web App URL) ==================== -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl overflow-hidden border border-bakery-border">
+      <div class="bg-bakery-brown text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 class="font-bold text-sm flex items-center gap-2">
+          <i class="fa-solid fa-table text-amber-300"></i> Google Sheets 自動統計設定
+        </h3>
+        <button id="closeSettingsBtn" type="button" class="text-white/70 hover:text-white p-1">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <p class="text-xs text-bakery-muted leading-relaxed">
+          每次按「上傳雲端並紀錄」時，系統都會先儲存「店舖包裝落貨表」到雲端資料庫。如您有部署 Google Apps Script Web App，請將網址貼在下方，系統會同步 POST 紀錄到您的 Google Sheet！
+        </p>
+        <div>
+          <label for="gasUrlInput" class="block text-xs font-bold text-bakery-brown mb-1.5">Google Apps Script Web App 網址</label>
+          <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/..." class="w-full rounded-xl border border-bakery-border bg-bakery-bg/50 px-3 py-2.5 text-sm text-bakery-brown focus:outline-none focus:ring-2 focus:ring-bakery-accent/50" />
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-[11px] text-amber-900 space-y-1">
+          <p class="font-bold"><i class="fa-solid fa-circle-info mr-1"></i>資料欄位格式 (JSON POST)：</p>
+          <p><code>branch</code>, <code>date</code>, <code>staff</code>, <code>notes</code>, <code>items</code> (陣列), <code>summaryText</code></p>
+        </div>
+        <div class="flex gap-2.5 pt-1">
+          <button id="saveSettingsBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-bakery-accent hover:bg-bakery-accentHover text-white font-bold text-sm transition">
+            儲存設定
+          </button>
+          <button id="cancelSettingsBtn" type="button" class="px-4 py-2.5 rounded-xl border border-bakery-border text-bakery-brown font-semibold text-sm hover:bg-bakery-cream transition">
+            取消
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 確認彈窗 (取代 browser confirm) ==================== -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl w-full max-w-xs shadow-2xl p-5 space-y-4 border border-bakery-border text-center">
+      <div class="w-12 h-12 rounded-full bg-red-50 text-red-500 flex items-center justify-center mx-auto text-xl">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <div>
+        <h3 id="confirmTitle" class="font-bold text-base text-bakery-brown">確定清空重填？</h3>
+        <p id="confirmMessage" class="text-xs text-bakery-muted mt-1">所有已輸入的數量與備註將會被清除。</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="confirmCancelBtn" type="button" class="py-2.5 rounded-xl border border-bakery-border text-bakery-brown font-semibold text-sm hover:bg-bakery-cream transition">
+          取消
+        </button>
+        <button id="confirmOkBtn" type="button" class="py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm transition">
+          確定清空
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 通知訊息 -->
+  <div id="toastContainer" class="fixed bottom-28 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col gap-2 w-[90%] max-w-sm items-center"></div>
+
+  <!-- Firebase 與主要應用程式邏輯 -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ==================== 貨品清單資料定義 ====================
+    const CATEGORIES = [
+      {
+        id: 'cat-bags',
+        title: '紙/膠袋',
+        icon: 'fa-bag-shopping',
+        badgeColor: 'bg-amber-100 text-amber-800',
+        items: [
+          { id: 'bag_1', name: '一個裝', unit: '扎' },
+          { id: 'bag_2_bread', name: '2個裝麵包', unit: '扎' },
+          { id: 'bag_3_tote', name: '3個裝手提袋', unit: '扎' },
+          { id: 'bag_6_tote', name: '6個裝手提袋', unit: '扎' },
+          { id: 'bag_clear', name: '透明膠袋', unit: '扎' },
+          { id: 'bag_12', name: '12個裝膠袋', unit: '扎' },
+          { id: 'bag_pizza_large', name: 'Pizza box 大膠袋', unit: '扎' }
+        ]
+      },
+      {
+        id: 'cat-boxes',
+        title: '紙盒',
+        icon: 'fa-box-open',
+        badgeColor: 'bg-orange-100 text-orange-800',
+        items: [
+          { id: 'box_3', name: '3個裝盒', unit: '疊' },
+          { id: 'box_6', name: '6個裝盒', unit: '疊' },
+          { id: 'box_12_hot', name: '12個裝熱撻盒', unit: '疊' },
+          { id: 'box_12_cheese', name: '12個裝芝士仔/手工撻', unit: '疊' },
+          { id: 'box_25_pizza', name: '25個裝Pizza box', unit: '疊' },
+          { id: 'box_churros', name: '獨立吉拿棒盒', unit: '疊' }
+        ]
+      },
+      {
+        id: 'cat-others',
+        title: '其他',
+        icon: 'fa-boxes-stacked',
+        badgeColor: 'bg-stone-200 text-stone-800',
+        items: [
+          { id: 'other_tissue', name: '店面紙巾', unit: '包' },
+          { id: 'other_paper_towel', name: '抹手紙', unit: '包' },
+          { id: 'other_glove_s', name: '透明手套S碼', unit: '盒' },
+          { id: 'other_glove_m', name: '透明手套M碼', unit: '盒' },
+          { id: 'other_glove_l', name: '透明手套L碼', unit: '盒' },
+          { id: 'other_trash_bag', name: '黑色垃圾袋', unit: '包' }
+        ]
+      }
+    ];
+
+    const QUICK_QTYS = [2, 4, 6, 8, 10];
+    let savedGasUrl = '';
+
+    // ==================== 應用程式狀態 ====================
+    let state = {
+      branch: '九龍城',
+      quantities: {}, // itemId -> number
+      records: [],    // 雲端紀錄陣列
+      user: null,
+      db: null,
+      appId: typeof __app_id !== 'undefined' ? __app_id : 'bakery-packaging-order'
+    };
+
+    CATEGORIES.forEach(cat => {
+      cat.items.forEach(item => {
+        state.quantities[item.id] = 0;
+      });
+    });
+
+    function getTodayString() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset() * 60000;
+      return new Date(now - offset).toISOString().split('T')[0];
+    }
+
+    // ==================== Toast 通知工具 ====================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const bgMap = {
+        success: 'bg-emerald-700 text-white',
+        error: 'bg-red-600 text-white',
+        warning: 'bg-amber-600 text-white',
+        info: 'bg-bakery-brown text-white'
+      };
+      const iconMap = {
+        success: 'fa-circle-check',
+        error: 'fa-circle-xmark',
+        warning: 'fa-triangle-exclamation',
+        info: 'fa-circle-info'
+      };
+      toast.className = `toast-enter px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-semibold flex items-center gap-2 ${bgMap[type] || bgMap.info}`;
+      toast.innerHTML = `<i class="fa-solid ${iconMap[type] || iconMap.info}"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 250);
+      }, 2800);
+    }
+
+    // ==================== 自訂確認彈窗 ====================
+    let confirmCallback = null;
+    function openConfirm(title, message, onConfirm) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      confirmCallback = onConfirm;
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+    document.getElementById('confirmCancelBtn').addEventListener('click', () => {
+      document.getElementById('confirmModal').classList.add('hidden');
+      confirmCallback = null;
+    });
+    document.getElementById('confirmOkBtn').addEventListener('click', () => {
+      document.getElementById('confirmModal').classList.add('hidden');
+      if (typeof confirmCallback === 'function') confirmCallback();
+      confirmCallback = null;
+    });
+
+    // ==================== 滾動至分類 ====================
+    window.scrollToCategory = function (id) {
+      const el = document.getElementById(id);
+      if (el) {
+        const y = el.getBoundingClientRect().top + window.scrollY - 120;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    };
+
+    // ==================== 渲染貨品清單 ====================
+    function renderCategories() {
+      const container = document.getElementById('categoriesContainer');
+      container.innerHTML = '';
+
+      CATEGORIES.forEach(cat => {
+        const section = document.createElement('div');
+        section.id = cat.id;
+        section.className = 'bg-bakery-surface rounded-2xl shadow-sm border border-bakery-border overflow-hidden';
+
+        const header = `
+          <div class="bg-bakery-cream/70 px-4 py-2.5 border-b border-bakery-border flex items-center justify-between">
+            <h3 class="text-sm font-bold text-bakery-brown flex items-center gap-2">
+              <i class="fa-solid ${cat.icon} text-bakery-accent"></i> ${cat.title}
+            </h3>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${cat.badgeColor}">${cat.items.length} 項</span>
+          </div>
+        `;
+
+        const itemsHtml = cat.items.map(item => {
+          const qty = state.quantities[item.id] || 0;
+          const isActive = qty > 0;
+          return `
+            <div id="row-${item.id}" class="p-3.5 border-b border-bakery-cream last:border-b-0 transition-colors ${isActive ? 'bg-amber-50/60' : 'bg-white'}">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div class="min-w-0 flex-1">
+                  <p class="text-sm font-bold text-bakery-brown leading-snug">${item.name}</p>
+                  <p class="text-[11px] text-bakery-muted">單位：${item.unit}</p>
+                </div>
+
+                <!-- 減號 / 數字輸入 / 加號 -->
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-action="dec" data-id="${item.id}" class="w-9 h-9 rounded-xl border border-bakery-border bg-bakery-bg hover:bg-bakery-cream active:scale-95 text-bakery-brown font-bold flex items-center justify-center transition">
+                    <i class="fa-solid fa-minus text-xs"></i>
+                  </button>
+                  <input type="number" min="0" inputmode="numeric" id="input-${item.id}" data-id="${item.id}" value="${qty > 0 ? qty : ''}" placeholder="0"
+                    class="qty-input w-12 h-9 rounded-xl border text-center font-bold text-sm transition focus:outline-none focus:ring-2 focus:ring-bakery-accent/50 ${isActive ? 'border-bakery-accent bg-white text-bakery-accent' : 'border-bakery-border bg-bakery-bg/40 text-bakery-brown'}" />
+                  <button type="button" data-action="inc" data-id="${item.id}" class="w-9 h-9 rounded-xl border border-bakery-accent bg-bakery-accent hover:bg-bakery-accentHover active:scale-95 text-white font-bold flex items-center justify-center transition">
+                    <i class="fa-solid fa-plus text-xs"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 快速數量制：2, 4, 6, 8, 10 + 歸零 -->
+              <div class="grid grid-cols-6 gap-1.5">
+                ${QUICK_QTYS.map(val => {
+                  const selected = qty === val;
+                  return `
+                    <button type="button" data-action="quick" data-id="${item.id}" data-val="${val}"
+                      class="quick-btn h-8 rounded-lg text-xs font-bold border transition active:scale-95 ${selected ? 'bg-bakery-brown text-white border-bakery-brown shadow-sm' : 'bg-white text-bakery-brown border-bakery-border hover:border-bakery-accent hover:bg-amber-50'}">
+                      ${val}
+                    </button>
+                  `;
+                }).join('')}
+                <button type="button" data-action="clear" data-id="${item.id}"
+                  class="h-8 rounded-lg text-[11px] font-semibold border border-stone-200 bg-stone-50 text-stone-500 hover:bg-red-50 hover:text-red-600 hover:border-red-200 transition active:scale-95">
+                  歸零
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        section.innerHTML = header + `<div>${itemsHtml}</div>`;
+        container.appendChild(section);
+      });
+
+      updateSummary();
+    }
+
+    function updateItemUI(itemId) {
+      const qty = state.quantities[itemId] || 0;
+      const isActive = qty > 0;
+      const row = document.getElementById(`row-${itemId}`);
+      const input = document.getElementById(`input-${itemId}`);
+
+      if (row) {
+        row.classList.toggle('bg-amber-50/60', isActive);
+        row.classList.toggle('bg-white', !isActive);
+      }
+      if (input) {
+        input.value = qty > 0 ? qty : '';
+        input.className = `qty-input w-12 h-9 rounded-xl border text-center font-bold text-sm transition focus:outline-none focus:ring-2 focus:ring-bakery-accent/50 ${isActive ? 'border-bakery-accent bg-white text-bakery-accent' : 'border-bakery-border bg-bakery-bg/40 text-bakery-brown'}`;
+      }
+      if (row) {
+        row.querySelectorAll('.quick-btn').forEach(btn => {
+          const val = parseInt(btn.dataset.val, 10);
+          const selected = qty === val;
+          btn.className = `quick-btn h-8 rounded-lg text-xs font-bold border transition active:scale-95 ${selected ? 'bg-bakery-brown text-white border-bakery-brown shadow-sm' : 'bg-white text-bakery-brown border-bakery-border hover:border-bakery-accent hover:bg-amber-50'}`;
+        });
+      }
+      updateSummary();
+    }
+
+    function updateSummary() {
+      let itemCount = 0;
+      let totalQty = 0;
+      Object.values(state.quantities).forEach(q => {
+        if (q > 0) {
+          itemCount++;
+          totalQty += q;
+        }
+      });
+      document.getElementById('summaryItemCount').textContent = itemCount;
+      document.getElementById('summaryTotalQty').textContent = totalQty;
+    }
+
+    document.getElementById('categoriesContainer').addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      const action = btn.dataset.action;
+      const id = btn.dataset.id;
+      if (!action || !id) return;
+
+      const current = state.quantities[id] || 0;
+      if (action === 'inc') {
+        state.quantities[id] = current + 1;
+      } else if (action === 'dec') {
+        state.quantities[id] = Math.max(0, current - 1);
+      } else if (action === 'quick') {
+        const val = parseInt(btn.dataset.val, 10);
+        state.quantities[id] = (current === val) ? 0 : val;
+      } else if (action === 'clear') {
+        state.quantities[id] = 0;
+      }
+      updateItemUI(id);
+    });
+
+    document.getElementById('categoriesContainer').addEventListener('input', (e) => {
+      if (!e.target.classList.contains('qty-input')) return;
+      const id = e.target.dataset.id;
+      const val = parseInt(e.target.value, 10);
+      state.quantities[id] = (!isNaN(val) && val > 0) ? val : 0;
+      updateItemUI(id);
+    });
+
+    // ==================== 基本資料事件 ====================
+    document.querySelectorAll('.branch-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.branch = btn.dataset.branch;
+        document.querySelectorAll('.branch-btn').forEach(b => {
+          const active = b.dataset.branch === state.branch;
+          b.className = active
+            ? 'branch-btn py-2.5 px-3 rounded-xl border-2 font-bold text-sm transition flex items-center justify-center gap-2 border-bakery-accent bg-amber-50 text-bakery-brown shadow-sm'
+            : 'branch-btn py-2.5 px-3 rounded-xl border-2 font-semibold text-sm transition flex items-center justify-center gap-2 border-bakery-border bg-white text-bakery-muted hover:bg-bakery-cream/50';
+          const icon = b.querySelector('i');
+          if (icon) icon.className = active ? 'fa-solid fa-location-dot text-bakery-accent' : 'fa-solid fa-location-dot';
+        });
+      });
+    });
+
+    document.getElementById('clearFormBtn').addEventListener('click', () => {
+      openConfirm('確定清空重填？', '所有已選擇的貨品數量與備註將會歸零。', () => {
+        Object.keys(state.quantities).forEach(k => state.quantities[k] = 0);
+        document.getElementById('orderNotes').value = '';
+        renderCategories();
+        showToast('已清空表單內容', 'info');
+      });
+    });
+
+    // ==================== 產生 WhatsApp 文字與紀錄物件 ====================
+    function buildOrderPayload() {
+      const date = document.getElementById('orderDate').value || getTodayString();
+      const staff = document.getElementById('staffName').value.trim();
+      const notes = document.getElementById('orderNotes').value.trim();
+
+      const items = [];
+      const lines = [
+        `【店舖包裝落貨表】`,
+        `分店：${state.branch}`,
+        `落貨日子：${date}`,
+        `落貨同事：${staff || '未填寫'}`,
+        `--------------------`
+      ];
+
+      let totalQty = 0;
+      CATEGORIES.forEach(cat => {
+        const catItems = cat.items
+          .map(item => ({ ...item, qty: state.quantities[item.id] || 0, category: cat.title }))
+          .filter(item => item.qty > 0);
+
+        if (catItems.length > 0) {
+          lines.push(`▼ ${cat.title}`);
+          catItems.forEach(it => {
+            items.push({
+              id: it.id,
+              category: it.category,
+              name: it.name,
+              unit: it.unit,
+              qty: it.qty
+            });
+            totalQty += it.qty;
+            lines.push(`• ${it.name}：${it.qty} ${it.unit}`);
+          });
+          lines.push('');
+        }
+      });
+
+      if (notes) {
+        lines.push(`--------------------`);
+        lines.push(`備註：${notes}`);
+      }
+      lines.push(`====================`);
+      lines.push(`合計：${items.length} 項 / 共 ${totalQty} 單位`);
+
+      return {
+        branch: state.branch,
+        date,
+        staff,
+        notes,
+        items,
+        totalItems: items.length,
+        totalQty,
+        summaryText: lines.join('\n')
+      };
+    }
+
+    function copyToClipboard(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製店舖包裝落貨表文字！', 'success');
+      } catch (err) {
+        showToast('複製失敗，請手動選取', 'error');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    document.getElementById('copyTextBtn').addEventListener('click', () => {
+      const payload = buildOrderPayload();
+      if (payload.items.length === 0) {
+        showToast('請先選擇最少一項貨品', 'warning');
+        return;
+      }
+      copyToClipboard(payload.summaryText);
+    });
+
+    document.getElementById('whatsappBtn').addEventListener('click', () => {
+      const payload = buildOrderPayload();
+      if (payload.items.length === 0) {
+        showToast('請先選擇最少一項貨品', 'warning');
+        return;
+      }
+      const url = `https://wa.me/?text=${encodeURIComponent(payload.summaryText)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    // ==================== 設定彈窗 (Google Sheets Web App) ====================
+    const settingsModal = document.getElementById('settingsModal');
+    const gasUrlInput = document.getElementById('gasUrlInput');
+
+    document.getElementById('openSettingsBtn').addEventListener('click', () => {
+      gasUrlInput.value = savedGasUrl;
+      settingsModal.classList.remove('hidden');
+    });
+    const closeSettings = () => settingsModal.classList.add('hidden');
+    document.getElementById('closeSettingsBtn').addEventListener('click', closeSettings);
+    document.getElementById('cancelSettingsBtn').addEventListener('click', closeSettings);
+
+    document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+      const url = gasUrlInput.value.trim();
+      if (url && !url.startsWith('http')) {
+        showToast('請輸入有效的網址 (https://...)', 'warning');
+        return;
+      }
+      savedGasUrl = url;
+      closeSettings();
+      showToast(url ? '已儲存 Google Sheets 網址！' : '已清除 Google Sheets 網址', 'success');
+    });
+
+    // ==================== 上傳到雲端 & Google Sheets ====================
+    document.getElementById('uploadCloudBtn').addEventListener('click', async () => {
+      const payload = buildOrderPayload();
+      if (payload.items.length === 0) {
+        showToast('請先選擇最少一項貨品', 'warning');
+        return;
+      }
+
+      const btn = document.getElementById('uploadCloudBtn');
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> 上傳中...`;
+
+      let cloudOk = false;
+      let sheetOk = null;
+
+      try {
+        if (state.db && state.user) {
+          const colRef = collection(state.db, 'artifacts', state.appId, 'public', 'data', 'bakery_packaging_orders');
+          await addDoc(colRef, {
+            ...payload,
+            createdAt: serverTimestamp(),
+            createdAtIso: new Date().toISOString()
+          });
+          cloudOk = true;
+        } else {
+          // 預覽模式亦先將紀錄暫存於畫面記憶體
+          state.records.unshift({
+            id: 'local-' + Date.now(),
+            ...payload,
+            createdAtIso: new Date().toISOString()
+          });
+          renderHistory();
+          cloudOk = true;
+        }
+
+        const gasUrl = savedGasUrl.trim();
+        if (gasUrl) {
+          try {
+            await fetch(gasUrl, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            sheetOk = true;
+          } catch (sheetErr) {
+            console.error('Google Sheet POST error:', sheetErr);
+            sheetOk = false;
+          }
+        }
+
+        if (cloudOk && sheetOk === true) {
+          showToast('已上傳雲端並同步至 Google Sheet！', 'success');
+        } else if (cloudOk && sheetOk === false) {
+          showToast('已上傳雲端，但 Google Sheet 同步失敗', 'warning');
+        } else {
+          showToast('已成功上傳店舖包裝落貨表！', 'success');
+        }
+      } catch (err) {
+        console.error('Upload error:', err);
+        showToast('上傳失敗：' + (err.message || '請稍後再試'), 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+      }
+    });
+
+    // ==================== 歷史紀錄與 CSV 匯出 ====================
+    function getFilteredRecords() {
+      const branchFilter = document.getElementById('filterBranch').value;
+      const dateFilter = document.getElementById('filterDate').value;
+      return state.records.filter(r => {
+        if (branchFilter !== 'ALL' && r.branch !== branchFilter) return false;
+        if (dateFilter && r.date !== dateFilter) return false;
+        return true;
+      });
+    }
+
+    function renderHistory() {
+      const list = document.getElementById('historyList');
+      const filtered = getFilteredRecords();
+
+      document.getElementById('statRecordsCount').textContent = filtered.length;
+      const sumUnits = filtered.reduce((acc, r) => acc + (Number(r.totalQty) || 0), 0);
+      document.getElementById('statTotalUnits').textContent = sumUnits;
+
+      const badge = document.getElementById('historyCountBadge');
+      if (state.records.length > 0) {
+        badge.textContent = state.records.length;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      if (filtered.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-12 text-bakery-muted bg-white rounded-2xl border border-bakery-border">
+            <i class="fa-regular fa-folder-open text-3xl mb-2 text-bakery-border"></i>
+            <p class="text-sm font-medium">暫無符合條件的店舖包裝落貨表紀錄</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = filtered.map(rec => {
+        const branchBadge = rec.branch === '九龍城'
+          ? 'bg-amber-100 text-amber-800 border-amber-200'
+          : 'bg-sky-100 text-sky-800 border-sky-200';
+        const itemsPreview = (rec.items || [])
+          .map(it => `<span class="inline-block bg-bakery-bg border border-bakery-border rounded-lg px-2 py-0.5 text-[11px] font-medium text-bakery-brown">${it.name} <strong class="text-bakery-accent">x${it.qty}</strong> ${it.unit}</span>`)
+          .join('');
+
+        return `
+          <article class="bg-white rounded-2xl p-4 shadow-sm border border-bakery-border space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${branchBadge}">${rec.branch || '-'}</span>
+                <span class="text-sm font-bold text-bakery-brown">${rec.date || '-'}</span>
+                <span class="text-xs text-bakery-muted"><i class="fa-regular fa-user mr-1"></i>${rec.staff || '未填寫'}</span>
+              </div>
+              <button type="button" data-delete-id="${rec.id}" class="delete-rec-btn text-stone-400 hover:text-red-500 p-1 transition" title="刪除此紀錄">
+                <i class="fa-regular fa-trash-can text-sm"></i>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              ${itemsPreview || '<span class="text-xs text-bakery-muted">無品項資料</span>'}
+            </div>
+
+            ${rec.notes ? `<p class="text-xs text-bakery-brownLight bg-bakery-bg/60 rounded-lg px-2.5 py-1.5 border border-bakery-cream"><i class="fa-regular fa-comment-dots mr-1 text-bakery-accent"></i>${rec.notes}</p>` : ''}
+
+            <div class="flex items-center justify-between pt-1.5 border-t border-bakery-cream text-[11px] text-bakery-muted">
+              <span>合計：<strong class="text-bakery-brown">${rec.totalItems || (rec.items ? rec.items.length : 0)}</strong> 項 / <strong class="text-bakery-accent">${rec.totalQty || 0}</strong> 單位</span>
+              <button type="button" data-copy-id="${rec.id}" class="copy-rec-btn text-bakery-brownLight hover:text-bakery-brown font-semibold flex items-center gap-1">
+                <i class="fa-regular fa-copy"></i> 複製內容
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('historyList').addEventListener('click', (e) => {
+      const copyBtn = e.target.closest('.copy-rec-btn');
+      if (copyBtn) {
+        const rec = state.records.find(r => r.id === copyBtn.dataset.copyId);
+        if (rec && rec.summaryText) copyToClipboard(rec.summaryText);
+        return;
+      }
+
+      const delBtn = e.target.closest('.delete-rec-btn');
+      if (delBtn) {
+        const docId = delBtn.dataset.deleteId;
+        openConfirm('刪除此筆紀錄？', '刪除後將無法從雲端復原。', async () => {
+          if (docId.startsWith('local-')) {
+            state.records = state.records.filter(r => r.id !== docId);
+            renderHistory();
+            showToast('已刪除紀錄', 'info');
+            return;
+          }
+          try {
+            await deleteDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', 'bakery_packaging_orders', docId));
+            showToast('已刪除紀錄', 'info');
+          } catch (err) {
+            showToast('刪除失敗', 'error');
+          }
+        });
+      }
+    });
+
+    document.getElementById('filterBranch').addEventListener('change', renderHistory);
+    document.getElementById('filterDate').addEventListener('change', renderHistory);
+    document.getElementById('resetFilterBtn').addEventListener('click', () => {
+      document.getElementById('filterBranch').value = 'ALL';
+      document.getElementById('filterDate').value = '';
+      renderHistory();
+    });
+
+    // 匯出 CSV (含 UTF-8 BOM)
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const filtered = getFilteredRecords();
+      if (filtered.length === 0) {
+        showToast('沒有可匯出的紀錄', 'warning');
+        return;
+      }
+
+      const escapeCsv = (val) => {
+        const s = String(val ?? '');
+        if (s.includes(',') || s.includes('"') || s.includes('\n')) {
+          return `"${s.replace(/"/g, '""')}"`;
+        }
+        return s;
+      };
+
+      const headers = ['日期', '分店', '同事', '分類', '貨品名稱', '數量', '單位', '備註'];
+      const rows = [headers.join(',')];
+
+      filtered.forEach(rec => {
+        const items = rec.items || [];
+        items.forEach(it => {
+          rows.push([
+            escapeCsv(rec.date),
+            escapeCsv(rec.branch),
+            escapeCsv(rec.staff),
+            escapeCsv(it.category),
+            escapeCsv(it.name),
+            escapeCsv(it.qty),
+            escapeCsv(it.unit),
+            escapeCsv(rec.notes)
+          ].join(','));
+        });
+      });
+
+      const csvContent = '\uFEFF' + rows.join('\r\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `店舖包裝落貨表_紀錄.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('已下載「店舖包裝落貨表_紀錄.csv」', 'success');
+    });
+
+    // ==================== 分頁切換 ====================
+    const tabOrderBtn = document.getElementById('tabOrderBtn');
+    const tabHistoryBtn = document.getElementById('tabHistoryBtn');
+    const orderSection = document.getElementById('orderSection');
+    const historySection = document.getElementById('historySection');
+    const stickyActionBar = document.getElementById('stickyActionBar');
+
+    function switchTab(tab) {
+      if (tab === 'order') {
+        orderSection.classList.remove('hidden');
+        historySection.classList.add('hidden');
+        stickyActionBar.classList.remove('hidden');
+        tabOrderBtn.className = 'flex-1 py-2.5 text-sm font-semibold border-b-2 border-bakery-accent text-amber-200 transition flex items-center justify-center gap-2';
+        tabHistoryBtn.className = 'flex-1 py-2.5 text-sm font-medium border-b-2 border-transparent text-white/70 hover:text-white transition flex items-center justify-center gap-2';
+      } else {
+        orderSection.classList.add('hidden');
+        historySection.classList.remove('hidden');
+        stickyActionBar.classList.add('hidden');
+        tabHistoryBtn.className = 'flex-1 py-2.5 text-sm font-semibold border-b-2 border-bakery-accent text-amber-200 transition flex items-center justify-center gap-2';
+        tabOrderBtn.className = 'flex-1 py-2.5 text-sm font-medium border-b-2 border-transparent text-white/70 hover:text-white transition flex items-center justify-center gap-2';
+        renderHistory();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    tabOrderBtn.addEventListener('click', () => switchTab('order'));
+    tabHistoryBtn.addEventListener('click', () => switchTab('history'));
+
+    // ==================== Firebase 初始化 ====================
+    async function initFirebase() {
+      const dot = document.getElementById('cloudStatusDot');
+      const statusText = document.getElementById('cloudStatusText');
+
+      try {
+        if (typeof __firebase_config === 'undefined') {
+          dot.className = 'w-2 h-2 rounded-full bg-amber-400 inline-block';
+          statusText.textContent = '單機預覽模式';
+          renderHistory();
+          return;
+        }
+
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        state.db = db;
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        state.user = auth.currentUser;
+        if (state.user) {
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-400 inline-block';
+          statusText.textContent = '已連線雲端資料庫';
+
+          const colRef = collection(db, 'artifacts', state.appId, 'public', 'data', 'bakery_packaging_orders');
+          onSnapshot(
+            colRef,
+            (snapshot) => {
+              const docs = [];
+              snapshot.forEach(d => docs.push({ id: d.id, ...d.data() }));
+              docs.sort((a, b) => (b.createdAtIso || '').localeCompare(a.createdAtIso || ''));
+              state.records = docs;
+              renderHistory();
+            },
+            (err) => {
+              console.error('Firestore listen error:', err);
+              statusText.textContent = '讀取雲端失敗';
+            }
+          );
+        }
+      } catch (err) {
+        console.error('Firebase init error:', err);
+        dot.className = 'w-2 h-2 rounded-full bg-red-400 inline-block';
+        statusText.textContent = '雲端連線失敗';
+      }
+    }
+
+    // ==================== 啟動初始化 ====================
+    document.getElementById('orderDate').value = getTodayString();
+    renderCategories();
+    initFirebase();
+  </script>
+</body>
+</html>
