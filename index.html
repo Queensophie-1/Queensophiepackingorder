@@ -2,1521 +2,1214 @@
 <html lang="zh-HK">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>酥妃皇后-店鋪包裝落貨表</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>酥妃皇后店面-落貨表</title>
+    <!-- 載入 Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- 載入 Google Fonts (Noto Sans TC 與 Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- 載入 Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
                     },
                     colors: {
-                        cream: '#FAF6F0',
-                        caramel: {
-                            50: '#FDF8F3',
-                            100: '#F7ECE1',
-                            200: '#EED6C0',
-                            500: '#B87333',
-                            600: '#9A5D26',
-                            700: '#7D481D',
-                            800: '#5C3415',
-                            900: '#3E220D',
-                        },
-                        whatsapp: '#25D366',
-                        sheets: '#0F9D58',
+                        brand: {
+                            50: '#fdf8f3',
+                            100: '#faeee0',
+                            200: '#f4d9bc',
+                            300: '#ecbf8f',
+                            400: '#e29b5a',
+                            500: '#d87d34',
+                            600: '#c96528',
+                            700: '#a74e23',
+                            800: '#863f22',
+                            900: '#6c351e',
+                        }
                     }
                 }
             }
         }
     </script>
     <style>
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        input[type="number"]::-webkit-inner-spin-button,
-        input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-        input[type="number"] { -moz-appearance: textfield; }
-        .tap-active:active { transform: scale(0.97); }
-        .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0.75rem); }
+        /* 自訂滾動條與隱藏水平捲軸 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        body {
+            background-color: #fdf8f3;
+            color: #3f2e21;
+        }
+        /* 移除數字輸入框上下箭頭 */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
     </style>
 </head>
-<body class="bg-cream text-stone-800 antialiased min-h-screen flex flex-col selection:bg-caramel-200">
+<body class="antialiased min-h-screen flex flex-col">
 
-    <!-- 頂部品牌列與分頁切換 -->
-    <header class="bg-caramel-900 text-cream sticky top-0 z-40 shadow-md">
-        <div class="max-w-4xl mx-auto px-3 sm:px-4 pt-3 pb-2">
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <div class="w-10 h-10 rounded-xl bg-caramel-600 flex items-center justify-center shadow-inner shrink-0">
-                        <i class="fa-solid fa-clipboard-list text-lg text-cream"></i>
-                    </div>
-                    <div class="min-w-0">
-                        <h1 class="text-base sm:text-lg font-bold leading-tight tracking-wide truncate">酥妃皇后-店鋪包裝落貨表</h1>
-                        <p class="text-[11px] text-caramel-200 truncate">落貨 • 核對出貨 • 歷史統計</p>
-                    </div>
+    <!-- 頂部導航欄 -->
+    <header class="bg-brand-800 text-white shadow-md sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <div class="bg-brand-500 p-2 rounded-xl shadow-inner">
+                    <i data-lucide="croissant" class="w-5 h-5 text-white"></i>
                 </div>
-                <button type="button" onclick="openSettingsModal()" class="shrink-0 px-3.5 h-10 rounded-xl bg-caramel-800 hover:bg-caramel-700 text-cream flex items-center gap-1.5 text-sm font-bold transition tap-active border border-caramel-700">
-                    <i class="fa-solid fa-gear"></i>
-                    <span>設定</span>
-                </button>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold tracking-wide leading-tight">酥妃皇后店面-落貨表</h1>
+                    <p class="text-[11px] text-brand-200">落貨及出貨核對系統</p>
+                </div>
             </div>
+            <button onclick="openSettingsModal()" class="p-2 rounded-xl bg-brand-700 hover:bg-brand-600 transition flex items-center space-x-1 text-xs sm:text-sm" title="Google Sheets 設定">
+                <i data-lucide="settings" class="w-4 h-4"></i>
+                <span class="hidden sm:inline">雲端設定</span>
+            </button>
+        </div>
 
-            <!-- 分頁切換列 -->
-            <nav class="grid grid-cols-3 gap-1.5 bg-caramel-950/50 p-1 rounded-xl" aria-label="主分頁">
-                <button type="button" id="tab-order" onclick="switchTab('order')"
-                    class="min-h-[42px] rounded-lg text-xs sm:text-sm font-bold transition tap-active flex items-center justify-center gap-1.5 bg-cream text-caramel-900 shadow-sm">
-                    <i class="fa-solid fa-pen-to-square"></i>
-                    <span>填寫落貨</span>
-                </button>
-                <button type="button" id="tab-verify" onclick="switchTab('verify')"
-                    class="min-h-[42px] rounded-lg text-xs sm:text-sm font-bold transition tap-active flex items-center justify-center gap-1.5 text-caramel-200 hover:bg-caramel-800/70">
-                    <i class="fa-solid fa-clipboard-check"></i>
-                    <span>核對出貨</span>
-                    <span id="pendingBadge" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-amber-400 text-caramel-900 font-extrabold">0</span>
-                </button>
-                <button type="button" id="tab-history" onclick="switchTab('history')"
-                    class="min-h-[42px] rounded-lg text-xs sm:text-sm font-bold transition tap-active flex items-center justify-center gap-1.5 text-caramel-200 hover:bg-caramel-800/70">
-                    <i class="fa-solid fa-chart-column"></i>
-                    <span>歷史與統計</span>
-                </button>
-            </nav>
+        <!-- 分頁標籤 -->
+        <div class="max-w-5xl mx-auto px-4 flex space-x-1 border-t border-brand-700/60">
+            <button id="tab-order" onclick="switchTab('order')" class="flex-1 py-2.5 text-sm font-medium border-b-2 border-brand-300 text-white flex items-center justify-center space-x-1.5 transition">
+                <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                <span>新增落單</span>
+            </button>
+            <button id="tab-history" onclick="switchTab('history')" class="flex-1 py-2.5 text-sm font-medium border-b-2 border-transparent text-brand-200 hover:text-white flex items-center justify-center space-x-1.5 transition">
+                <i data-lucide="history" class="w-4 h-4"></i>
+                <span>歷史記錄 / 核對</span>
+            </button>
         </div>
     </header>
 
     <!-- 主內容區 -->
-    <main class="flex-1 w-full max-w-4xl mx-auto px-3 sm:px-4 pt-3 pb-36">
+    <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-4 py-4 pb-28">
 
-        <!-- ==================== 分頁一：填寫落貨 ==================== -->
-        <section id="view-order" class="space-y-3">
-            <!-- 基本資料卡 -->
-            <div class="bg-white rounded-2xl shadow-sm border border-caramel-100 p-4">
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                    <!-- 取貨分店 -->
+        <!-- ==================== 分頁 1：新增落單 ==================== -->
+        <section id="view-order" class="space-y-4">
+            
+            <!-- 基本資料卡片 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-brand-100 p-4 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <!-- 分店選擇 -->
                     <div>
-                        <label class="block text-xs font-bold text-caramel-800 mb-1.5">
-                            <i class="fa-solid fa-store mr-1 text-caramel-600"></i>取貨分店 <span class="text-red-500">*</span>
-                        </label>
-                        <div class="grid grid-cols-2 gap-1.5 p-1 bg-cream rounded-xl border border-caramel-100">
-                            <button type="button" id="branch-上環" onclick="setBranch('上環')"
-                                class="min-h-[40px] rounded-lg text-sm font-bold transition tap-active bg-caramel-800 text-white shadow-sm">
-                                上環
+                        <label class="block text-xs font-semibold text-brand-800 mb-1.5">分店 <span class="text-red-500">*</span></label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" id="branch-sw" onclick="selectBranch('上環')" class="py-2.5 px-3 rounded-xl text-sm font-semibold border-2 border-brand-600 bg-brand-600 text-white transition shadow-sm flex items-center justify-center space-x-1">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                <span>上環</span>
                             </button>
-                            <button type="button" id="branch-九龍城" onclick="setBranch('九龍城')"
-                                class="min-h-[40px] rounded-lg text-sm font-bold transition tap-active text-stone-600 hover:bg-caramel-100">
-                                九龍城
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- 落貨日子 -->
-                    <div>
-                        <label for="orderDate" class="block text-xs font-bold text-caramel-800 mb-1.5">
-                            <i class="fa-regular fa-calendar-days mr-1 text-caramel-600"></i>落貨日子 <span class="text-red-500">*</span>
-                        </label>
-                        <div class="flex items-center gap-1.5">
-                            <input type="date" id="orderDate" onchange="saveDraftMeta()"
-                                class="flex-1 min-h-[48px] px-3 rounded-xl border border-caramel-200 bg-cream/50 text-stone-800 font-medium text-sm focus:outline-none focus:ring-2 focus:ring-caramel-500 focus:bg-white">
-                            <button type="button" onclick="setTodayOrderDate()" title="設為今天"
-                                class="min-h-[48px] px-3 rounded-xl bg-caramel-100 hover:bg-caramel-200 text-caramel-900 text-xs font-bold shrink-0 tap-active">
-                                今天
+                            <button type="button" id="branch-klc" onclick="selectBranch('九龍城')" class="py-2.5 px-3 rounded-xl text-sm font-semibold border-2 border-brand-200 bg-brand-50 text-brand-700 hover:border-brand-400 transition flex items-center justify-center space-x-1">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                <span>九龍城</span>
                             </button>
                         </div>
                     </div>
 
-                    <!-- 落貨同事 -->
+                    <!-- 落單日子 -->
                     <div>
-                        <label for="staffName" class="block text-xs font-bold text-caramel-800 mb-1.5">
-                            <i class="fa-solid fa-user-pen mr-1 text-caramel-600"></i>落貨同事 <span class="text-red-500">*</span>
-                        </label>
-                        <input type="text" id="staffName" placeholder="輸入同事姓名" oninput="saveDraftMeta()"
-                            class="w-full min-h-[48px] px-3.5 rounded-xl border border-caramel-200 bg-cream/50 text-stone-800 text-sm focus:outline-none focus:ring-2 focus:ring-caramel-500 focus:bg-white">
+                        <label for="order-date" class="block text-xs font-semibold text-brand-800 mb-1.5">落單日子 <span class="text-red-500">*</span></label>
+                        <input type="date" id="order-date" class="w-full py-2 px-3 rounded-xl border border-brand-200 bg-brand-50/40 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
                     </div>
-                </div>
 
-                <!-- 常用同事快速點選 -->
-                <div id="recentStaffBar" class="mt-3 pt-2.5 border-t border-caramel-100 hidden flex-wrap items-center gap-1.5">
-                    <span class="text-[11px] font-bold text-stone-400 mr-1">常用同事：</span>
-                    <div id="recentStaffChips" class="flex flex-wrap gap-1.5"></div>
+                    <!-- 落單同事 -->
+                    <div>
+                        <label for="order-staff" class="block text-xs font-semibold text-brand-800 mb-1.5">落單同事 <span class="text-red-500">*</span></label>
+                        <input type="text" id="order-staff" placeholder="請輸入同事名稱" class="w-full py-2 px-3 rounded-xl border border-brand-200 bg-brand-50/40 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                    </div>
                 </div>
 
                 <!-- 備註 -->
-                <div class="mt-3">
-                    <label for="orderNote" class="block text-xs font-bold text-caramel-800 mb-1">
-                        <i class="fa-regular fa-comment-dots mr-1 text-caramel-600"></i>備註（選填）
-                    </label>
-                    <input type="text" id="orderNote" placeholder="例如：急要、早更交收、分箱包裝等" oninput="saveDraftMeta()"
-                        class="w-full min-h-[44px] px-3.5 rounded-xl border border-caramel-200 bg-cream/50 text-stone-800 text-sm focus:outline-none focus:ring-2 focus:ring-caramel-500 focus:bg-white">
+                <div>
+                    <label for="order-note" class="block text-xs font-semibold text-brand-800 mb-1.5">備註</label>
+                    <input type="text" id="order-note" placeholder="例如：急需、送貨時間要求、特別交代..." class="w-full py-2 px-3 rounded-xl border border-brand-200 bg-brand-50/40 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
                 </div>
             </div>
 
-            <!-- 搜尋與分類導覽 -->
-            <div class="sticky top-[106px] sm:top-[110px] z-30 bg-cream/95 backdrop-blur-md pt-1 pb-2.5 -mx-3 px-3 sm:-mx-4 sm:px-4 border-b border-caramel-200/70">
-                <div class="relative mb-2">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-caramel-600 text-sm"></i>
-                    <input type="text" id="searchInput" oninput="renderCatalog()" placeholder="搜尋貨品名稱或單位..."
-                        class="w-full min-h-[44px] pl-9 pr-10 rounded-xl border border-caramel-200 bg-white text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-caramel-500">
-                    <button type="button" id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 w-8 h-8 flex items-center justify-center">
-                        <i class="fa-solid fa-circle-xmark"></i>
+            <!-- 搜尋與分類快速切換列 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-brand-100 p-3 space-y-3 sticky top-[104px] z-30">
+                <!-- 搜尋框 -->
+                <div class="relative">
+                    <i data-lucide="search" class="w-4 h-4 text-brand-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="search-input" oninput="renderProducts()" placeholder="搜尋產品名稱或編號 (如: BG01, 膠袋, 蛋卷)..." class="w-full pl-9 pr-8 py-2 rounded-xl border border-brand-200 bg-brand-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-brand-400 hover:text-brand-700">
+                        <i data-lucide="x-circle" class="w-4 h-4"></i>
                     </button>
                 </div>
-                <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
-            </div>
 
-            <!-- 貨品清單 -->
-            <div id="catalogContainer" class="space-y-4"></div>
-            <div id="emptyCatalogState" class="hidden text-center py-12 bg-white rounded-2xl border border-dashed border-caramel-200">
-                <i class="fa-solid fa-box-open text-4xl text-caramel-200 mb-3"></i>
-                <p class="text-stone-500 font-medium text-sm">找不到符合條件的貨品</p>
-                <button type="button" onclick="resetCatalogFilters()" class="mt-3 px-4 min-h-[44px] bg-caramel-100 hover:bg-caramel-200 text-caramel-800 rounded-xl text-xs font-bold transition">
-                    顯示全部貨品
-                </button>
-            </div>
-        </section>
-
-        <!-- ==================== 分頁二：核對出貨 ==================== -->
-        <section id="view-verify" class="hidden space-y-3">
-            <!-- 訂單選擇器 -->
-            <div class="bg-white rounded-2xl shadow-sm border border-caramel-100 p-4 space-y-3">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div>
-                        <h2 class="text-base font-bold text-caramel-900">
-                            <i class="fa-solid fa-clipboard-check mr-1.5 text-caramel-600"></i>載入訂單核對出貨
-                        </h2>
-                        <p class="text-xs text-stone-500">預設優先顯示待核對出貨訂單，可逐項勾選點收及調整實際出貨數量。</p>
-                    </div>
-                    <select id="verifyOrderSelect" onchange="loadVerifyOrder(this.value)"
-                        class="w-full sm:w-72 min-h-[44px] px-3 rounded-xl border border-caramel-200 bg-cream/60 text-sm font-bold text-caramel-900 focus:outline-none focus:ring-2 focus:ring-caramel-500">
-                    </select>
-                </div>
-
-                <!-- 訂單摘要卡片 -->
-                <div id="verifyOrderSummary" class="hidden bg-cream/70 rounded-xl p-3.5 border border-caramel-100 space-y-2.5">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <span id="verifyOrderId" class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-white border border-caramel-200 text-caramel-900"></span>
-                            <span id="verifyStatusBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg"></span>
-                        </div>
-                        <span id="verifyProgressText" class="text-xs font-bold text-caramel-800"></span>
-                    </div>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                        <div class="bg-white rounded-lg p-2 border border-caramel-100">
-                            <span class="text-stone-400 block">分店</span>
-                            <strong id="verifyBranch" class="text-caramel-900 text-sm"></strong>
-                        </div>
-                        <div class="bg-white rounded-lg p-2 border border-caramel-100">
-                            <span class="text-stone-400 block">落貨日子</span>
-                            <strong id="verifyDate" class="text-caramel-900 text-sm"></strong>
-                        </div>
-                        <div class="bg-white rounded-lg p-2 border border-caramel-100">
-                            <span class="text-stone-400 block">落貨同事</span>
-                            <strong id="verifyStaff" class="text-caramel-900 text-sm"></strong>
-                        </div>
-                        <div class="bg-white rounded-lg p-2 border border-caramel-100">
-                            <span class="text-stone-400 block">數量差異項</span>
-                            <strong id="verifyDiffCount" class="text-sm"></strong>
-                        </div>
-                    </div>
-
-                    <!-- 快速操作列 -->
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
-                        <button type="button" onclick="verifyCheckAll()" class="min-h-[44px] px-3 rounded-xl bg-white hover:bg-caramel-50 border border-caramel-200 text-caramel-900 text-xs font-bold tap-active">
-                            <i class="fa-solid fa-check-double mr-1"></i>全部勾選點收
-                        </button>
-                        <button type="button" onclick="verifyFillOrderedQty()" class="min-h-[44px] px-3 rounded-xl bg-white hover:bg-caramel-50 border border-caramel-200 text-caramel-900 text-xs font-bold tap-active">
-                            <i class="fa-solid fa-clone mr-1"></i>按落貨數量填入
-                        </button>
-                        <button type="button" onclick="saveVerifyProgress(false)" class="min-h-[44px] px-3 rounded-xl bg-caramel-100 hover:bg-caramel-200 text-caramel-900 text-xs font-bold tap-active">
-                            <i class="fa-solid fa-floppy-disk mr-1"></i>儲存進度
-                        </button>
-                        <button type="button" onclick="markOrderVerified()" class="min-h-[44px] px-3 rounded-xl bg-sheets hover:bg-emerald-700 text-white text-xs font-bold shadow-sm tap-active">
-                            <i class="fa-solid fa-circle-check mr-1"></i>已核對出貨
-                        </button>
-                    </div>
+                <!-- 分類膠囊 -->
+                <div id="category-tabs" class="flex space-x-2 overflow-x-auto no-scrollbar pb-0.5">
+                    <!-- 由 JS 動態生成 -->
                 </div>
             </div>
 
-            <!-- 核對品項列表 -->
-            <div id="verifyItemsContainer" class="space-y-2.5"></div>
-
-            <!-- 核對結果分享列 -->
-            <div id="verifyShareBar" class="hidden bg-white rounded-2xl shadow-sm border border-caramel-100 p-3.5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <button type="button" onclick="copyVerifyText()" class="min-h-[46px] rounded-xl bg-caramel-100 hover:bg-caramel-200 text-caramel-900 text-sm font-bold flex items-center justify-center gap-2 tap-active">
-                    <i class="fa-regular fa-copy"></i>複製核對結果文字
-                </button>
-                <button type="button" onclick="sendVerifyWhatsApp()" class="min-h-[46px] rounded-xl bg-whatsapp hover:bg-green-600 text-white text-sm font-bold flex items-center justify-center gap-2 tap-active">
-                    <i class="fa-brands fa-whatsapp text-lg"></i>WhatsApp 發送核對結果
-                </button>
-            </div>
-
-            <div id="verifyEmptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-dashed border-caramel-200">
-                <i class="fa-solid fa-inbox text-4xl text-caramel-200 mb-3"></i>
-                <p class="text-stone-600 font-bold text-sm mb-1">暫無歷史訂單可核對</p>
-                <p class="text-xs text-stone-400 mb-4">於「填寫落貨」送出 WhatsApp 落單或上傳 Google Sheets 後，訂單會自動出現在此。</p>
-                <button type="button" onclick="switchTab('order')" class="px-5 min-h-[44px] rounded-xl bg-caramel-800 text-white text-sm font-bold tap-active">
-                    前往填寫落貨
-                </button>
+            <!-- 產品列表區 -->
+            <div id="product-list" class="space-y-4">
+                <!-- 由 JS 動態生成 -->
             </div>
         </section>
 
-        <!-- ==================== 分頁三：歷史紀錄及統計 ==================== -->
-        <section id="view-history" class="hidden space-y-3">
-            <!-- 篩選器 -->
-            <div class="bg-white rounded-2xl shadow-sm border border-caramel-100 p-4 space-y-3">
-                <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+        <!-- ==================== 分頁 2：歷史記錄 / 出貨核對 ==================== -->
+        <section id="view-history" class="hidden space-y-4">
+            <!-- 篩選條件卡片 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-brand-100 p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-bold text-brand-900 flex items-center space-x-1.5">
+                        <i data-lucide="filter" class="w-4 h-4 text-brand-600"></i>
+                        <span>查詢歷史記錄</span>
+                    </h2>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="syncFromGoogleSheets()" id="btn-sync-cloud" class="text-xs bg-brand-50 text-brand-700 border border-brand-200 hover:bg-brand-100 px-3 py-1.5 rounded-lg font-medium flex items-center space-x-1 transition">
+                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                            <span>同步雲端</span>
+                        </button>
+                        <button onclick="exportHistoryCSV()" class="text-xs bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 px-3 py-1.5 rounded-lg font-medium flex items-center space-x-1 transition">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                            <span>匯出 CSV (月結)</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
                     <div>
-                        <label for="histBranch" class="block text-xs font-bold text-caramel-800 mb-1">分店</label>
-                        <select id="histBranch" onchange="renderHistoryAndStats()"
-                            class="w-full min-h-[44px] px-3 rounded-xl border border-caramel-200 bg-cream/50 text-sm font-medium">
-                            <option value="全部">全部</option>
+                        <label class="block text-[11px] text-brand-700 font-medium mb-1">開始日期</label>
+                        <input type="date" id="filter-start-date" onchange="renderHistory()" class="w-full py-1.5 px-2.5 rounded-lg border border-brand-200 bg-brand-50/40 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-brand-700 font-medium mb-1">結束日期</label>
+                        <input type="date" id="filter-end-date" onchange="renderHistory()" class="w-full py-1.5 px-2.5 rounded-lg border border-brand-200 bg-brand-50/40 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-brand-700 font-medium mb-1">分店</label>
+                        <select id="filter-branch" onchange="renderHistory()" class="w-full py-1.5 px-2.5 rounded-lg border border-brand-200 bg-brand-50/40 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <option value="全部">全部分店</option>
                             <option value="上環">上環</option>
                             <option value="九龍城">九龍城</option>
                         </select>
                     </div>
-                    <div>
-                        <label for="histStartDate" class="block text-xs font-bold text-caramel-800 mb-1">開始日期</label>
-                        <input type="date" id="histStartDate" onchange="renderHistoryAndStats()"
-                            class="w-full min-h-[44px] px-3 rounded-xl border border-caramel-200 bg-cream/50 text-sm font-medium">
-                    </div>
-                    <div>
-                        <label for="histEndDate" class="block text-xs font-bold text-caramel-800 mb-1">結束日期</label>
-                        <input type="date" id="histEndDate" onchange="renderHistoryAndStats()"
-                            class="w-full min-h-[44px] px-3 rounded-xl border border-caramel-200 bg-cream/50 text-sm font-medium">
-                    </div>
-                    <div>
-                        <label for="histStatus" class="block text-xs font-bold text-caramel-800 mb-1">狀態</label>
-                        <select id="histStatus" onchange="renderHistoryAndStats()"
-                            class="w-full min-h-[44px] px-3 rounded-xl border border-caramel-200 bg-cream/50 text-sm font-medium">
-                            <option value="全部">全部</option>
-                            <option value="待核對出貨">待核對出貨</option>
-                            <option value="已核對出貨">已核對出貨</option>
-                        </select>
-                    </div>
                 </div>
-                <div class="flex justify-end">
-                    <button type="button" onclick="resetHistoryFilters()" class="min-h-[40px] px-3.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold tap-active">
-                        <i class="fa-solid fa-rotate-left mr-1"></i>一鍵重設篩選
+            </div>
+
+            <!-- 記錄統計小卡 -->
+            <div class="grid grid-cols-3 gap-2 sm:gap-3">
+                <div class="bg-white rounded-xl p-3 border border-brand-100 text-center shadow-sm">
+                    <div class="text-xs text-brand-500">總單數</div>
+                    <div id="stat-total-orders" class="text-lg sm:text-xl font-bold text-brand-900 mt-0.5">0</div>
+                </div>
+                <div class="bg-white rounded-xl p-3 border border-emerald-100 text-center shadow-sm">
+                    <div class="text-xs text-emerald-600">核對相符</div>
+                    <div id="stat-matched-orders" class="text-lg sm:text-xl font-bold text-emerald-700 mt-0.5">0</div>
+                </div>
+                <div class="bg-white rounded-xl p-3 border border-amber-100 text-center shadow-sm">
+                    <div class="text-xs text-amber-600">待核對/差異</div>
+                    <div id="stat-pending-orders" class="text-lg sm:text-xl font-bold text-amber-700 mt-0.5">0</div>
+                </div>
+            </div>
+
+            <!-- 歷史記錄列表 -->
+            <div id="history-list" class="space-y-3">
+                <!-- 由 JS 動態生成 -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 底部固定操作列 (只在新增落單頁面顯示) -->
+    <div id="bottom-bar" class="fixed bottom-0 left-0 right-0 bg-white border-t border-brand-200 shadow-[0_-4px_15px_rgba(0,0,0,0.06)] z-40">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center space-x-3">
+                <div class="bg-brand-100 text-brand-800 px-3 py-1.5 rounded-xl">
+                    <span class="text-xs">已選 </span>
+                    <span id="summary-item-count" class="font-bold text-base">0</span>
+                    <span class="text-xs"> 項 / </span>
+                    <span id="summary-total-qty" class="font-bold text-base">0</span>
+                    <span class="text-xs"> 件</span>
+                </div>
+                <button onclick="clearCurrentOrder()" class="text-xs text-gray-500 hover:text-red-600 underline hidden sm:inline">清空</button>
+            </div>
+            <div class="flex items-center space-x-2">
+                <button onclick="openPreviewModal()" class="py-2.5 px-4 sm:px-5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm flex items-center space-x-1.5 transition">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span>預覽及落單</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 彈窗 1：預覽落單 & WhatsApp & Google Sheets ==================== -->
+    <div id="modal-preview" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="bg-brand-800 text-white px-4 py-3 flex items-center justify-between">
+                <h3 class="font-bold text-base flex items-center space-x-2">
+                    <i data-lucide="check-square" class="w-5 h-5 text-brand-300"></i>
+                    <span>確認落單內容</span>
+                </h3>
+                <button onclick="closeModal('modal-preview')" class="text-brand-200 hover:text-white p-1">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-4 overflow-y-auto flex-1 space-y-3">
+                <div class="bg-brand-50 rounded-xl p-3 border border-brand-200 text-xs sm:text-sm space-y-1">
+                    <div class="flex justify-between"><span class="text-brand-600">分店：</span><span id="prev-branch" class="font-bold text-brand-900"></span></div>
+                    <div class="flex justify-between"><span class="text-brand-600">落單日子：</span><span id="prev-date" class="font-semibold"></span></div>
+                    <div class="flex justify-between"><span class="text-brand-600">落單同事：</span><span id="prev-staff" class="font-semibold"></span></div>
+                    <div class="flex justify-between"><span class="text-brand-600">備註：</span><span id="prev-note" class="text-right max-w-[65%]"></span></div>
+                </div>
+
+                <label class="block text-xs font-semibold text-brand-800">WhatsApp 落單文字預覽：</label>
+                <textarea id="whatsapp-text-preview" rows="9" class="w-full p-3 rounded-xl border border-brand-200 bg-gray-50 text-xs sm:text-sm font-mono focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+
+                <div id="sheet-upload-status" class="hidden text-xs p-2.5 rounded-xl"></div>
+            </div>
+
+            <div class="p-3 sm:p-4 border-t border-brand-100 bg-gray-50 grid grid-cols-2 sm:grid-cols-3 gap-2">
+                <button onclick="copyWhatsAppText()" class="py-2.5 px-3 rounded-xl border border-brand-300 bg-white hover:bg-brand-50 text-brand-800 font-semibold text-xs sm:text-sm flex items-center justify-center space-x-1 transition">
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                    <span>複製文字</span>
+                </button>
+                <button onclick="sendWhatsApp()" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm flex items-center justify-center space-x-1 transition">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>WhatsApp 傳送</span>
+                </button>
+                <button onclick="submitOrder()" id="btn-submit-order" class="col-span-2 sm:col-span-1 py-2.5 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs sm:text-sm flex items-center justify-center space-x-1 transition">
+                    <i data-lucide="cloud-upload" class="w-4 h-4"></i>
+                    <span>儲存並上傳</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 彈窗 2：出貨核對 (核對實出數量與落單數量) ==================== -->
+    <div id="modal-verify" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="bg-brand-800 text-white px-4 py-3 flex items-center justify-between">
+                <div>
+                    <h3 class="font-bold text-base flex items-center space-x-2">
+                        <i data-lucide="clipboard-check" class="w-5 h-5 text-brand-300"></i>
+                        <span>核對出貨數量</span>
+                    </h3>
+                    <p id="verify-meta" class="text-[11px] text-brand-200 mt-0.5"></p>
+                </div>
+                <button onclick="closeModal('modal-verify')" class="text-brand-200 hover:text-white p-1">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-4 overflow-y-auto flex-1">
+                <div class="flex justify-between items-center mb-3">
+                    <span class="text-xs text-brand-700 font-medium">請輸入每項產品的實際出貨數量，系統會自動核對是否相符：</span>
+                    <button onclick="fillAllShippedAsOrdered()" class="text-xs bg-brand-100 hover:bg-brand-200 text-brand-800 px-2.5 py-1.5 rounded-lg font-semibold transition">
+                        一鍵全部相符
                     </button>
                 </div>
-            </div>
-
-            <!-- 統計摘要卡片 -->
-            <div class="grid grid-cols-3 gap-2.5">
-                <div class="bg-white rounded-2xl p-3.5 border border-caramel-100 shadow-sm">
-                    <span class="text-[11px] font-bold text-stone-400 block">符合訂單數</span>
-                    <strong id="statOrderCount" class="text-xl sm:text-2xl font-extrabold text-caramel-900">0</strong>
-                </div>
-                <div class="bg-white rounded-2xl p-3.5 border border-caramel-100 shadow-sm">
-                    <span class="text-[11px] font-bold text-stone-400 block">已核對出貨</span>
-                    <strong id="statVerifiedCount" class="text-xl sm:text-2xl font-extrabold text-sheets">0</strong>
-                </div>
-                <div class="bg-white rounded-2xl p-3.5 border border-caramel-100 shadow-sm">
-                    <span class="text-[11px] font-bold text-stone-400 block">歷史總落貨件數</span>
-                    <strong id="statTotalUnits" class="text-xl sm:text-2xl font-extrabold text-caramel-600">0</strong>
-                </div>
-            </div>
-
-            <!-- 各品項歷史總落貨數量統計表 -->
-            <div class="bg-white rounded-2xl shadow-sm border border-caramel-100 p-4 space-y-3">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <h2 class="text-sm font-bold text-caramel-900">
-                        <i class="fa-solid fa-boxes-stacked mr-1.5 text-caramel-600"></i>各品項歷史總落貨數量
-                    </h2>
-                    <div class="flex items-center gap-2">
-                        <select id="statCategoryFilter" onchange="renderItemStatsTable()"
-                            class="min-h-[38px] px-3 rounded-xl border border-caramel-200 bg-cream/60 text-xs font-bold text-caramel-900">
-                            <option value="全部">全部分類</option>
-                            <option value="紙/膠袋">紙/膠袋</option>
-                            <option value="紙盒">紙盒</option>
-                            <option value="其他">其他</option>
-                            <option value="曲奇/蛋卷">曲奇/蛋卷</option>
-                            <option value="飲品">飲品</option>
-                            <option value="套裝">套裝</option>
-                        </select>
-                        <button type="button" onclick="exportStatsCSV()" class="min-h-[38px] px-3 rounded-xl bg-caramel-100 hover:bg-caramel-200 text-caramel-900 text-xs font-bold tap-active">
-                            <i class="fa-solid fa-file-csv mr-1"></i>匯出 CSV
-                        </button>
-                    </div>
-                </div>
-                <div class="overflow-x-auto border border-caramel-100 rounded-xl">
+                <div class="overflow-x-auto border border-brand-100 rounded-xl">
                     <table class="w-full text-left text-xs sm:text-sm">
-                        <thead class="bg-cream text-caramel-900 font-bold border-b border-caramel-100">
+                        <thead class="bg-brand-50 text-brand-800 border-b border-brand-100">
                             <tr>
-                                <th class="py-2.5 px-3">分類</th>
-                                <th class="py-2.5 px-3">貨品名稱</th>
-                                <th class="py-2.5 px-3">單位</th>
-                                <th class="py-2.5 px-3 text-right">總落貨數量</th>
+                                <th class="py-2.5 px-3 font-semibold">編號 / 產品</th>
+                                <th class="py-2.5 px-2 font-semibold text-center w-16">落單</th>
+                                <th class="py-2.5 px-2 font-semibold text-center w-24">實出數量</th>
+                                <th class="py-2.5 px-2 font-semibold text-center w-20">核對狀態</th>
                             </tr>
                         </thead>
-                        <tbody id="statsTableBody" class="divide-y divide-caramel-100/70"></tbody>
+                        <tbody id="verify-table-body" class="divide-y divide-brand-50">
+                            <!-- 由 JS 動態生成 -->
+                        </tbody>
                     </table>
                 </div>
             </div>
 
-            <!-- 歷史訂單列表 -->
-            <div class="space-y-2.5">
-                <h2 class="text-sm font-bold text-caramel-900 px-1">
-                    <i class="fa-solid fa-clock-rotate-left mr-1.5 text-caramel-600"></i>歷史訂單明細
-                </h2>
-                <div id="historyOrdersList" class="space-y-2.5"></div>
-            </div>
-        </section>
-    </main>
-
-    <!-- 底部固定結算列（僅於「填寫落貨」顯示） -->
-    <div id="orderBottomBar" class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-caramel-200 shadow-[0_-4px_20px_rgba(62,34,13,0.08)] pb-safe">
-        <div class="max-w-4xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
-            <button type="button" onclick="openPreviewModal()" class="flex items-center gap-2.5 min-w-0 tap-active text-left">
-                <div class="relative shrink-0">
-                    <div class="w-11 h-11 rounded-2xl bg-caramel-100 text-caramel-800 flex items-center justify-center">
-                        <i class="fa-solid fa-basket-shopping text-lg"></i>
-                    </div>
-                    <span id="badgeTypes" class="absolute -top-1.5 -right-1.5 min-w-[22px] h-[22px] px-1 rounded-full bg-caramel-600 text-white text-xs font-bold flex items-center justify-center shadow">0</span>
-                </div>
-                <div class="min-w-0">
-                    <div class="text-sm font-bold text-caramel-900 leading-tight truncate">已選 <span id="summaryTypes" class="text-caramel-600">0</span> 款</div>
-                    <div class="text-xs text-stone-500 leading-tight">共 <span id="summaryUnits" class="font-bold text-stone-700">0</span> 件</div>
-                </div>
-            </button>
-
-            <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="openClearDraftModal()" title="清空" class="w-10 h-11 rounded-xl bg-stone-100 hover:bg-red-50 text-stone-600 hover:text-red-600 flex items-center justify-center tap-active">
-                    <i class="fa-solid fa-trash-can"></i>
-                </button>
-                <button type="button" onclick="openPreviewModal()" class="px-3 h-11 rounded-xl bg-caramel-800 hover:bg-caramel-900 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 tap-active">
-                    <i class="fa-solid fa-eye"></i>
-                    <span class="hidden sm:inline">預覽</span>
-                </button>
-                <button type="button" onclick="submitOrderWhatsApp()" class="px-3 sm:px-3.5 h-11 rounded-xl bg-whatsapp hover:bg-green-600 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 tap-active">
-                    <i class="fa-brands fa-whatsapp text-lg"></i>
-                    <span>落單</span>
-                </button>
-                <button type="button" onclick="submitOrderSheets()" class="px-3 sm:px-3.5 h-11 rounded-xl bg-sheets hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 tap-active">
-                    <i class="fa-solid fa-cloud-arrow-up"></i>
-                    <span class="hidden sm:inline">上傳</span>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal: 預覽落貨單 -->
-    <div id="previewModal" class="hidden fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-            <div class="px-5 py-4 bg-caramel-900 text-white flex items-center justify-between">
-                <h2 class="text-base font-bold"><i class="fa-solid fa-file-invoice mr-2 text-caramel-200"></i>確認落貨單預覽</h2>
-                <button type="button" onclick="closeModal('previewModal')" class="w-9 h-9 rounded-full bg-caramel-800 flex items-center justify-center">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <div class="p-4 overflow-y-auto flex-1 bg-cream/60">
-                <pre id="previewText" class="whitespace-pre-wrap font-sans text-sm text-stone-700 leading-relaxed bg-white p-3.5 rounded-2xl border border-caramel-100"></pre>
-            </div>
-            <div class="p-4 bg-white border-t border-caramel-100 space-y-2 pb-safe">
-                <div class="grid grid-cols-2 gap-2">
-                    <button type="button" onclick="submitOrderWhatsApp()" class="min-h-[46px] rounded-xl bg-whatsapp text-white font-bold text-sm flex items-center justify-center gap-2 tap-active">
-                        <i class="fa-brands fa-whatsapp text-lg"></i>WhatsApp 落單
-                    </button>
-                    <button type="button" onclick="submitOrderSheets()" class="min-h-[46px] rounded-xl bg-sheets text-white font-bold text-sm flex items-center justify-center gap-2 tap-active">
-                        <i class="fa-solid fa-cloud-arrow-up"></i>上傳 Google Sheets
-                    </button>
-                </div>
-                <div class="grid grid-cols-2 gap-2">
-                    <button type="button" onclick="copyDraftText()" class="min-h-[42px] rounded-xl bg-caramel-100 text-caramel-900 font-bold text-xs flex items-center justify-center gap-1.5 tap-active">
-                        <i class="fa-regular fa-copy"></i>複製文字
-                    </button>
-                    <button type="button" onclick="exportDraftCSV()" class="min-h-[42px] rounded-xl bg-stone-100 text-stone-700 font-bold text-xs flex items-center justify-center gap-1.5 tap-active">
-                        <i class="fa-solid fa-file-csv"></i>匯出 CSV
-                    </button>
+            <div class="p-3 sm:p-4 border-t border-brand-100 bg-gray-50 flex items-center justify-between">
+                <div id="verify-summary-badge" class="text-xs font-semibold"></div>
+                <div class="flex space-x-2">
+                    <button onclick="closeModal('modal-verify')" class="py-2 px-4 rounded-xl border border-gray-300 bg-white text-gray-700 text-sm font-medium hover:bg-gray-50">取消</button>
+                    <button onclick="saveVerification()" class="py-2 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition">儲存核對結果</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Modal: 系統設定 -->
-    <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-            <div class="px-5 py-4 bg-caramel-900 text-white flex items-center justify-between">
-                <h2 class="text-base font-bold"><i class="fa-solid fa-gear mr-2 text-caramel-200"></i>系統設定</h2>
-                <button type="button" onclick="closeModal('settingsModal')" class="w-9 h-9 rounded-full bg-caramel-800 flex items-center justify-center">
-                    <i class="fa-solid fa-xmark"></i>
+    <!-- ==================== 彈窗 3：Google Sheets 雲端設定 ==================== -->
+    <div id="modal-settings" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="bg-brand-800 text-white px-4 py-3 flex items-center justify-between">
+                <h3 class="font-bold text-base flex items-center space-x-2">
+                    <i data-lucide="sheet" class="w-5 h-5 text-emerald-300"></i>
+                    <span>Google Sheets 自動上傳設定</span>
+                </h3>
+                <button onclick="closeModal('modal-settings')" class="text-brand-200 hover:text-white p-1">
+                    <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
-            <div class="p-5 overflow-y-auto flex-1 space-y-4">
+
+            <div class="p-4 overflow-y-auto flex-1 space-y-4 text-xs sm:text-sm">
                 <div>
-                    <label for="cfgWhatsapp" class="block text-sm font-bold text-caramel-900 mb-1">預設 WhatsApp 接收號碼</label>
-                    <input type="tel" id="cfgWhatsapp" placeholder="例如：85291234567（留空則手動選聯絡人）"
-                        class="w-full min-h-[44px] px-3.5 rounded-xl border border-caramel-200 bg-cream/40 text-sm">
-                </div>
-                <div>
-                    <label for="cfgSheetsUrl" class="block text-sm font-bold text-caramel-900 mb-1">Google Apps Script Web App 網址</label>
-                    <input type="url" id="cfgSheetsUrl" placeholder="https://script.google.com/macros/s/.../exec"
-                        class="w-full min-h-[44px] px-3.5 rounded-xl border border-caramel-200 bg-cream/40 text-sm">
-                </div>
-
-                <div class="bg-cream rounded-2xl p-3.5 border border-caramel-200/70 space-y-2">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-caramel-900">完整 Apps Script（支援落貨與核對出貨）</span>
-                        <button type="button" onclick="copyAppsScript()" class="px-3 min-h-[36px] rounded-lg bg-caramel-800 text-white text-xs font-bold tap-active">
-                            <i class="fa-regular fa-copy mr-1"></i>複製程式碼
-                        </button>
-                    </div>
-                    <p class="text-[11px] text-stone-600 leading-relaxed">
-                        部署為網頁應用程式（執行身分：我、存取權限：所有人），貼上網址後即可自動寫入「落貨紀錄」及「核對出貨」分頁。
-                    </p>
-                </div>
-
-                <div class="pt-2 border-t border-caramel-100">
-                    <button type="button" onclick="resetAllLocalData()" class="w-full min-h-[44px] rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold tap-active">
-                        <i class="fa-solid fa-bomb mr-1"></i>清除 / 重設全部本機資料（草稿、歷史訂單、設定）
+                    <label class="block font-semibold text-brand-900 mb-1">Google Apps Script Web App 網址：</label>
+                    <input type="url" id="setting-gas-url" placeholder="https://script.google.com/macros/s/....../exec" class="w-full p-2.5 rounded-xl border border-brand-200 focus:outline-none focus:ring-2 focus:ring-brand-500 text-xs">
+                    <p class="text-[11px] text-gray-500 mt-1">輸入後，每次落單都會自動上傳到 Google Sheets，並按「上環」及「九龍城」自動分開不同工作表。</p>
+                    <button type="button" onclick="copyShareLink()" class="mt-2.5 w-full py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold flex items-center justify-center space-x-1.5 transition">
+                        <i data-lucide="link" class="w-3.5 h-3.5"></i>
+                        <span>複製「免設定共用連結」給全部同事</span>
                     </button>
                 </div>
+
+                <div class="bg-brand-50 border border-brand-200 rounded-xl p-3 space-y-2">
+                    <div class="font-bold text-brand-900">快速串接步驟（只需做一次）：</div>
+                    <ol class="list-decimal list-inside space-y-1 text-brand-800 text-xs">
+                        <li>建立一個新的 Google 試算表。</li>
+                        <li>點擊上方選單「擴充功能」→「Apps Script」。</li>
+                        <li>複製以下程式碼並貼上，取代原本內容，然後儲存。</li>
+                        <li>點擊「部署」→「新增部署」→ 選擇「網頁應用程式」。</li>
+                        <li>執行身分選「我」，誰可以存取選「所有人」，按「部署」並複製網址貼到上方。</li>
+                    </ol>
+                    <div class="relative mt-2">
+                        <pre id="gas-code-snippet" class="bg-gray-900 text-emerald-300 p-3 rounded-xl text-[10px] sm:text-[11px] overflow-x-auto leading-relaxed">function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var data = JSON.parse(e.postData.contents);
+  var sheetName = data.branch === '上環' ? '上環' : '九龍城';
+  var sheet = ss.getSheetByName(sheetName);
+  if (!sheet) {
+    sheet = ss.insertSheet(sheetName);
+    sheet.appendRow(['單號', '日期', '月份', '分店', '同事', '分類', '產品編號', '產品名稱', '單位', '落單數量', '實出數量', '備註']);
+  }
+  var month = data.date.substring(0, 7);
+  data.items.forEach(function(item) {
+    sheet.appendRow([
+      data.id, data.date, month, data.branch, data.staff,
+      item.category, item.code, item.name, item.unit,
+      item.qty, item.shippedQty !== undefined ? item.shippedQty : '', data.note
+    ]);
+  });
+  return ContentService.createTextOutput(JSON.stringify({status: 'ok'}))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheetNames = ['上環', '九龍城'];
+  var ordersMap = {};
+  sheetNames.forEach(function(name) {
+    var sheet = ss.getSheetByName(name);
+    if (!sheet) return;
+    var rows = sheet.getDataRange().getValues();
+    for (var i = 1; i &lt; rows.length; i++) {
+      var r = rows[i];
+      if (!r[0]) continue;
+      var id = String(r[0]);
+      if (!ordersMap[id]) {
+        var d = r[1] instanceof Date ? Utilities.formatDate(r[1], ss.getSpreadsheetTimeZone(), 'yyyy-MM-dd') : String(r[1]);
+        ordersMap[id] = {
+          id: id,
+          date: d,
+          branch: String(r[3]),
+          staff: String(r[4]),
+          note: r[11] ? String(r[11]) : '',
+          items: [],
+          status: '待核對'
+        };
+      }
+      var shipped = r[10] === '' || r[10] === undefined ? undefined : Number(r[10]);
+      ordersMap[id].items.push({
+        category: String(r[5]),
+        code: String(r[6]),
+        name: String(r[7]),
+        unit: String(r[8]),
+        qty: Number(r[9]),
+        shippedQty: shipped
+      });
+    }
+  });
+  var orders = Object.keys(ordersMap).map(function(k) {
+    var o = ordersMap[k];
+    var hasPending = o.items.some(function(item) { return item.shippedQty === undefined; });
+    var hasDiff = o.items.some(function(item) { return item.shippedQty !== undefined &amp;&amp; item.shippedQty !== item.qty; });
+    if (hasDiff) o.status = '數量有差異';
+    else if (!hasPending &amp;&amp; o.items.length &gt; 0) o.status = '核對相符';
+    else if (o.items.some(function(item) { return item.shippedQty !== undefined; })) o.status = '核對中';
+    return o;
+  });
+  orders.sort(function(a, b) { return b.date.localeCompare(a.date); });
+  return ContentService.createTextOutput(JSON.stringify({status: 'ok', orders: orders}))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+                        <button onclick="copyGasCode()" class="absolute top-2 right-2 bg-white/15 hover:bg-white/25 text-white px-2.5 py-1 rounded-lg text-[10px] font-medium transition">複製程式碼</button>
+                    </div>
+                </div>
             </div>
-            <div class="p-4 bg-white border-t border-caramel-100 flex justify-end gap-2 pb-safe">
-                <button type="button" onclick="closeModal('settingsModal')" class="px-5 min-h-[44px] rounded-xl bg-stone-100 text-stone-700 font-bold text-sm">取消</button>
-                <button type="button" onclick="saveSettings()" class="px-6 min-h-[44px] rounded-xl bg-caramel-800 text-white font-bold text-sm tap-active">儲存設定</button>
+
+            <div class="p-3 sm:p-4 border-t border-brand-100 bg-gray-50 flex justify-end space-x-2">
+                <button onclick="closeModal('modal-settings')" class="py-2 px-4 rounded-xl border border-gray-300 bg-white text-gray-700 text-sm font-medium">關閉</button>
+                <button onclick="saveSettings()" class="py-2 px-5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold">儲存設定</button>
             </div>
         </div>
     </div>
 
-    <!-- Modal: 清空草稿確認 -->
-    <div id="clearDraftModal" class="hidden fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl text-center">
-            <h3 class="text-base font-bold text-stone-800 mb-1">清空已選落貨數量？</h3>
-            <p class="text-xs text-stone-500 mb-4">不會刪除分店、日期、同事及歷史訂單。</p>
-            <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="closeModal('clearDraftModal')" class="min-h-[44px] rounded-xl bg-stone-100 text-stone-700 font-bold text-sm">取消</button>
-                <button type="button" onclick="confirmClearDraft()" class="min-h-[44px] rounded-xl bg-red-600 text-white font-bold text-sm">確定清空</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Toast 提示 -->
-    <div id="toast" class="fixed top-28 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-all duration-200 -translate-y-2">
-        <div class="px-4 py-2.5 rounded-2xl bg-stone-900 text-white text-sm font-medium shadow-xl flex items-center gap-2 whitespace-nowrap">
-            <i id="toastIcon" class="fa-solid fa-circle-check text-green-400"></i>
-            <span id="toastText"></span>
-        </div>
+    <!-- 自訂 Toast 通知訊息 -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg z-[60] opacity-0 pointer-events-none transition-opacity duration-300 flex items-center space-x-2">
+        <i data-lucide="info" class="w-4 h-4 text-brand-300"></i>
+        <span id="toast-msg">訊息</span>
     </div>
 
     <script>
-        const DEFAULT_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbx8H-pV6s3d33HpCv1ajENKSEwnEr_ZAIf41BfGavnJXJN1Z3oS2pbAbgfumbFl8IIaRg/exec';
+        // ==================== 產品主資料 (含產品編號、分類、名稱、單位) ====================
+        const PRODUCTS = [
+            // 紙/膠袋
+            { code: 'BG01', category: '紙/膠袋', name: '一個裝', unit: '扎' },
+            { code: 'BG02', category: '紙/膠袋', name: '2個裝麵包', unit: '扎' },
+            { code: 'BG03', category: '紙/膠袋', name: '3個裝手提袋', unit: '扎' },
+            { code: 'BG04', category: '紙/膠袋', name: '6個裝手提袋', unit: '扎' },
+            { code: 'BG05', category: '紙/膠袋', name: '透明膠袋', unit: '扎' },
+            { code: 'BG06', category: '紙/膠袋', name: '12個裝膠袋', unit: '扎' },
+            { code: 'BG07', category: '紙/膠袋', name: 'Pizza box 大膠袋', unit: '扎' },
+            { code: 'BG08', category: '紙/膠袋', name: '入扁牛透明袋', unit: '包' },
 
-        // ================= 完整貨品清單（一字不漏保留分類與單位） =================
-        const CATALOG = [
-            {
-                category: '紙/膠袋',
-                items: [
-                    { id: 'bag_1', name: '一個裝', unit: '扎' },
-                    { id: 'bag_2', name: '2個裝麵包', unit: '扎' },
-                    { id: 'bag_3', name: '3個裝手提袋', unit: '扎' },
-                    { id: 'bag_4', name: '6個裝手提袋', unit: '扎' },
-                    { id: 'bag_5', name: '透明膠袋', unit: '扎' },
-                    { id: 'bag_6', name: '12個裝膠袋', unit: '扎' },
-                    { id: 'bag_7', name: 'Pizza box 大膠袋', unit: '扎' },
-                    { id: 'bag_8', name: '入扁牛透明袋', unit: '包' }
-                ]
-            },
-            {
-                category: '紙盒',
-                items: [
-                    { id: 'box_1', name: '3個裝盒', unit: '疊' },
-                    { id: 'box_2', name: '4個裝盒', unit: '疊' },
-                    { id: 'box_3', name: '6個裝盒', unit: '疊' },
-                    { id: 'box_4', name: '12個裝熱撻盒', unit: '疊' },
-                    { id: 'box_5', name: '12個裝芝士仔/手工撻', unit: '疊' },
-                    { id: 'box_6', name: '25個裝Pizza box', unit: '疊' },
-                    { id: 'box_7', name: '獨立吉拿棒盒', unit: '疊' },
-                    { id: 'box_8', name: '長方形細盒', unit: '疊' }
-                ]
-            },
-            {
-                category: '其他',
-                items: [
-                    { id: 'oth_1', name: '店面紙巾', unit: '包' },
-                    { id: 'oth_2', name: '抹手紙', unit: '包' },
-                    { id: 'oth_3', name: '透明手套S碼', unit: '盒' },
-                    { id: 'oth_4', name: '透明手套M碼', unit: '盒' },
-                    { id: 'oth_5', name: '透明手套L碼', unit: '盒' },
-                    { id: 'oth_6', name: '黑色垃圾袋', unit: '包' },
-                    { id: 'oth_7', name: '綠色層架', unit: '個' },
-                    { id: 'oth_8', name: '白色層架', unit: '個' },
-                    { id: 'oth_9', name: '大膠紙', unit: '卷' },
-                    { id: 'oth_10', name: '細膠紙', unit: '條' },
-                    { id: 'oth_11', name: '生日牌', unit: '個' },
-                    { id: 'oth_12', name: '蠟燭', unit: '枝' },
-                    { id: 'oth_13', name: '手寫價簽牌', unit: '疊' },
-                    { id: 'oth_14', name: '大機紙', unit: '條' },
-                    { id: 'oth_15', name: '細機紙', unit: '條' },
-                    { id: 'oth_16', name: '樓面毛巾', unit: '條' },
-                    { id: 'oth_17', name: '百潔布', unit: '舊' },
-                    { id: 'oth_18', name: '原子筆', unit: '枝' },
-                    { id: 'oth_19', name: 'marker筆', unit: '枝' },
-                    { id: 'oth_20', name: '塗改帶', unit: '枝' },
-                    { id: 'oth_21', name: '曲奇貼紙', unit: '疊' },
-                    { id: 'oth_22', name: '蛋卷貼紙', unit: '疊' }
-                ]
-            },
-            {
-                category: '曲奇/蛋卷',
-                items: [
-                    { id: 'ck_1', name: '海鹽芝士蛋卷', unit: '罐' },
-                    { id: 'ck_2', name: '草莓', unit: '罐' },
-                    { id: 'ck_3', name: '鹹蛋黃', unit: '罐' },
-                    { id: 'ck_4', name: '牛油曲奇', unit: '罐' },
-                    { id: 'ck_5', name: '煙肉芝士餅', unit: '盒' }
-                ]
-            },
-            {
-                category: '飲品',
-                items: [
-                    { id: 'dr_1', name: '牛奶咖啡', unit: '1箱20枝' },
-                    { id: 'dr_2', name: '雲呢拿', unit: '1箱20枝' },
-                    { id: 'dr_3', name: '美式', unit: '1箱20枝' },
-                    { id: 'dr_4', name: '礦泉水', unit: '箱' },
-                    { id: 'dr_5', name: '藍莓白茶', unit: '1箱12枝' },
-                    { id: 'dr_6', name: '黑烏龍茶', unit: '1箱12枝' },
-                    { id: 'dr_7', name: '蜂蜜綠茶', unit: '1箱12枝' },
-                    { id: 'dr_8', name: '檸檬紅茶', unit: '1箱12枝' }
-                ]
-            },
-            {
-                category: '套裝',
-                items: [
-                    { id: 'set_1', name: '12件吉拿棒套裝', unit: '盒' },
-                    { id: 'set_2', name: '40件吉拿棒套裝', unit: '盒' },
-                    { id: 'set_3', name: '8件扁牛角套裝', unit: '盒' },
-                    { id: 'set_4', name: '40件扁牛角套裝', unit: '盒' },
-                    { id: 'set_5', name: '6件千層窩夫套裝', unit: '盒' }
-                ]
-            }
+            // 紙盒
+            { code: 'BX01', category: '紙盒', name: '3個裝盒', unit: '疊' },
+            { code: 'BX02', category: '紙盒', name: '4個裝盒', unit: '疊' },
+            { code: 'BX03', category: '紙盒', name: '6個裝盒', unit: '疊' },
+            { code: 'BX04', category: '紙盒', name: '12個裝熱撻盒', unit: '疊' },
+            { code: 'BX05', category: '紙盒', name: '12個裝芝士仔/手工撻', unit: '疊' },
+            { code: 'BX06', category: '紙盒', name: '25個裝Pizza box', unit: '疊' },
+            { code: 'BX07', category: '紙盒', name: '獨立吉拿棒盒', unit: '疊' },
+            { code: 'BX08', category: '紙盒', name: '長方形細盒', unit: '疊' },
+
+            // 其他
+            { code: 'OT01', category: '其他', name: '店面紙巾', unit: '包' },
+            { code: 'OT02', category: '其他', name: '抹手紙', unit: '包' },
+            { code: 'OT03', category: '其他', name: '透明手套S碼', unit: '盒' },
+            { code: 'OT04', category: '其他', name: '透明手套M碼', unit: '盒' },
+            { code: 'OT05', category: '其他', name: '透明手套L碼', unit: '盒' },
+            { code: 'OT06', category: '其他', name: '黑色垃圾袋', unit: '包' },
+            { code: 'OT07', category: '其他', name: '綠色層架', unit: '個' },
+            { code: 'OT08', category: '其他', name: '白色層架', unit: '個' },
+            { code: 'OT09', category: '其他', name: '大膠紙', unit: '卷' },
+            { code: 'OT10', category: '其他', name: '細膠紙', unit: '條' },
+            { code: 'OT11', category: '其他', name: '生日牌', unit: '個' },
+            { code: 'OT12', category: '其他', name: '蠟燭', unit: '枝' },
+            { code: 'OT13', category: '其他', name: '手寫價簽牌', unit: '疊' },
+            { code: 'OT14', category: '其他', name: '大機紙', unit: '條' },
+            { code: 'OT15', category: '其他', name: '細機紙', unit: '條' },
+            { code: 'OT16', category: '其他', name: '樓面毛巾', unit: '條' },
+            { code: 'OT17', category: '其他', name: '百潔布', unit: '舊' },
+            { code: 'OT18', category: '其他', name: '原子筆', unit: '枝' },
+            { code: 'OT19', category: '其他', name: 'marker筆', unit: '枝' },
+            { code: 'OT20', category: '其他', name: '塗改帶', unit: '枝' },
+            { code: 'OT21', category: '其他', name: '曲奇貼紙', unit: '疊' },
+            { code: 'OT22', category: '其他', name: '蛋卷貼紙', unit: '疊' },
+
+            // 曲奇/蛋卷
+            { code: 'CK01', category: '曲奇/蛋卷', name: '海鹽芝士蛋卷', unit: '罐' },
+            { code: 'CK02', category: '曲奇/蛋卷', name: '草莓', unit: '罐' },
+            { code: 'CK03', category: '曲奇/蛋卷', name: '鹹蛋黃', unit: '罐' },
+            { code: 'CK04', category: '曲奇/蛋卷', name: '牛油曲奇', unit: '罐' },
+            { code: 'CK05', category: '曲奇/蛋卷', name: '煙肉芝士餅', unit: '盒' },
+
+            // 飲品
+            { code: 'DR01', category: '飲品', name: '牛奶咖啡 (1箱20)', unit: '箱' },
+            { code: 'DR02', category: '飲品', name: '雲呢拿 (1箱20)', unit: '箱' },
+            { code: 'DR03', category: '飲品', name: '美式 (1箱20)', unit: '箱' },
+            { code: 'DR04', category: '飲品', name: '礦泉水', unit: '箱' },
+            { code: 'DR05', category: '飲品', name: '藍莓白茶 (1箱12)', unit: '箱' },
+            { code: 'DR06', category: '飲品', name: '黑烏龍茶 (1箱12)', unit: '箱' },
+            { code: 'DR07', category: '飲品', name: '蜂蜜綠茶 (1箱12)', unit: '箱' },
+            { code: 'DR08', category: '飲品', name: '檸檬紅茶 (1箱12)', unit: '箱' },
+
+            // 套裝：單盒
+            { code: 'ST01', category: '套裝：單盒', name: '12件吉拿棒套裝', unit: '盒' },
+            { code: 'ST02', category: '套裝：單盒', name: '40件吉拿棒套裝', unit: '盒' },
+            { code: 'ST03', category: '套裝：單盒', name: '8件扁牛角套裝', unit: '盒' },
+            { code: 'ST04', category: '套裝：單盒', name: '40件扁牛角套裝', unit: '盒' },
+            { code: 'ST05', category: '套裝：單盒', name: '6件千層窩夫套裝', unit: '盒' },
         ];
 
-        const QUICK_QTY = [2, 4, 6, 8, 10];
-        const KEYS = {
-            DRAFT: 'sfq_draft_v2',
-            ORDERS: 'sfq_orders_v2',
-            SETTINGS: 'sfq_settings_v2',
-            STAFF: 'sfq_recent_staff_v2'
+        const CATEGORIES = ['全部', '紙/膠袋', '紙盒', '其他', '曲奇/蛋卷', '飲品', '套裝：單盒', '已選項目'];
+
+        // 若想全部人打開原連結即直接連線，可把部署後的網址貼在這裡：
+        const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbzpEWdN-_qZohLXDjvPMqpfDssKO4nV9jKsavMZ23il0qyeVuu5xptNJg5O-9YnURg8Gw/exec';
+
+        // ==================== 狀態管理 ====================
+        let currentBranch = '上環';
+        let activeCategory = '全部';
+        let cart = {}; // { code: quantity }
+        let orderHistory = [];
+        let gasWebhookUrl = DEFAULT_GAS_URL;
+        let verifyingOrderId = null;
+
+        // ==================== 初始化 ====================
+        window.onload = function () {
+            lucide.createIcons();
+
+            // 設定今天日期
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            const todayStr = `${yyyy}-${mm}-${dd}`;
+            document.getElementById('order-date').value = todayStr;
+
+            // 設定篩選日期 (本月一號到今天)
+            document.getElementById('filter-start-date').value = `${yyyy}-${mm}-01`;
+            document.getElementById('filter-end-date').value = todayStr;
+
+            // 載入 localStorage 資料與檢查共用連結參數 (?gas=...)
+            try {
+                const urlParams = new URLSearchParams(window.location.search);
+                const sharedGasUrl = urlParams.get('gas');
+
+                const savedHistory = localStorage.getItem('sophie_queen_orders');
+                if (savedHistory) orderHistory = JSON.parse(savedHistory);
+
+                if (sharedGasUrl) {
+                    gasWebhookUrl = sharedGasUrl;
+                    localStorage.setItem('sophie_queen_gas_url', sharedGasUrl);
+                } else {
+                    const savedGasUrl = localStorage.getItem('sophie_queen_gas_url');
+                    if (savedGasUrl) gasWebhookUrl = savedGasUrl;
+                }
+
+                if (gasWebhookUrl) {
+                    document.getElementById('setting-gas-url').value = gasWebhookUrl;
+                }
+
+                const savedStaff = localStorage.getItem('sophie_queen_last_staff');
+                if (savedStaff) document.getElementById('order-staff').value = savedStaff;
+            } catch (e) {
+                console.error('載入本地資料失敗', e);
+            }
+
+            renderCategoryTabs();
+            renderProducts();
+            updateSummary();
+
+            // 打開連結後自動在背景從雲端同步一次全部記錄
+            if (gasWebhookUrl) {
+                syncFromGoogleSheets(true);
+            }
         };
 
-        let draft = { branch: '上環', date: todayISO(), staff: '', note: '', quantities: {} };
-        let orders = [];
-        let settings = { whatsappPhone: '', sheetsUrl: DEFAULT_SHEETS_URL };
-        let recentStaff = [];
+        // ==================== 分頁切換 ====================
+        function switchTab(tab) {
+            const viewOrder = document.getElementById('view-order');
+            const viewHistory = document.getElementById('view-history');
+            const tabOrder = document.getElementById('tab-order');
+            const tabHistory = document.getElementById('tab-history');
+            const bottomBar = document.getElementById('bottom-bar');
 
-        let activeTab = 'order';
-        let activeCategory = '全部';
-        let currentVerifyOrderId = null;
-
-        function todayISO() {
-            const d = new Date();
-            return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().split('T')[0];
+            if (tab === 'order') {
+                viewOrder.classList.remove('hidden');
+                viewHistory.classList.add('hidden');
+                bottomBar.classList.remove('hidden');
+                tabOrder.className = 'flex-1 py-2.5 text-sm font-medium border-b-2 border-brand-300 text-white flex items-center justify-center space-x-1.5 transition';
+                tabHistory.className = 'flex-1 py-2.5 text-sm font-medium border-b-2 border-transparent text-brand-200 hover:text-white flex items-center justify-center space-x-1.5 transition';
+            } else {
+                viewOrder.classList.add('hidden');
+                viewHistory.classList.remove('hidden');
+                bottomBar.classList.add('hidden');
+                tabHistory.className = 'flex-1 py-2.5 text-sm font-medium border-b-2 border-brand-300 text-white flex items-center justify-center space-x-1.5 transition';
+                tabOrder.className = 'flex-1 py-2.5 text-sm font-medium border-b-2 border-transparent text-brand-200 hover:text-white flex items-center justify-center space-x-1.5 transition';
+                renderHistory();
+                if (gasWebhookUrl) syncFromGoogleSheets(true);
+            }
+            lucide.createIcons();
         }
 
-        function loadAll() {
-            try {
-                const d = JSON.parse(localStorage.getItem(KEYS.DRAFT) || 'null');
-                if (d) draft = { ...draft, ...d, quantities: d.quantities || {} };
-                const o = JSON.parse(localStorage.getItem(KEYS.ORDERS) || '[]');
-                if (Array.isArray(o)) orders = o;
-                const s = JSON.parse(localStorage.getItem(KEYS.SETTINGS) || 'null');
-                if (s) settings = { ...settings, ...s };
-                if (!settings.sheetsUrl) settings.sheetsUrl = DEFAULT_SHEETS_URL;
-                const st = JSON.parse(localStorage.getItem(KEYS.STAFF) || '[]');
-                if (Array.isArray(st)) recentStaff = st;
-            } catch (e) {
-                console.warn('讀取本機資料失敗', e);
+        // ==================== 分店選擇 ====================
+        function selectBranch(branch) {
+            currentBranch = branch;
+            const swBtn = document.getElementById('branch-sw');
+            const klcBtn = document.getElementById('branch-klc');
+            const activeClass = 'py-2.5 px-3 rounded-xl text-sm font-semibold border-2 border-brand-600 bg-brand-600 text-white transition shadow-sm flex items-center justify-center space-x-1';
+            const inactiveClass = 'py-2.5 px-3 rounded-xl text-sm font-semibold border-2 border-brand-200 bg-brand-50 text-brand-700 hover:border-brand-400 transition flex items-center justify-center space-x-1';
+
+            if (branch === '上環') {
+                swBtn.className = activeClass;
+                klcBtn.className = inactiveClass;
+            } else {
+                klcBtn.className = activeClass;
+                swBtn.className = inactiveClass;
             }
         }
 
-        function saveDraft() { localStorage.setItem(KEYS.DRAFT, JSON.stringify(draft)); }
-        function saveOrders() { localStorage.setItem(KEYS.ORDERS, JSON.stringify(orders)); }
-        function saveSettingsStorage() { localStorage.setItem(KEYS.SETTINGS, JSON.stringify(settings)); }
-        function saveStaffList() { localStorage.setItem(KEYS.STAFF, JSON.stringify(recentStaff)); }
-
-        // ================= 初始化 =================
-        window.addEventListener('DOMContentLoaded', () => {
-            loadAll();
-            setBranch(draft.branch, false);
-            document.getElementById('orderDate').value = draft.date || todayISO();
-            document.getElementById('staffName').value = draft.staff || '';
-            document.getElementById('orderNote').value = draft.note || '';
-
-            renderRecentStaff();
-            renderCategoryTabs();
-            renderCatalog();
-            updateOrderSummary();
-            updatePendingBadge();
-        });
-
-        // ================= 分頁切換 =================
-        function switchTab(tab) {
-            activeTab = tab;
-            ['order', 'verify', 'history'].forEach(t => {
-                document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
-                const btn = document.getElementById(`tab-${t}`);
-                btn.className = t === tab
-                    ? 'min-h-[42px] rounded-lg text-xs sm:text-sm font-bold transition tap-active flex items-center justify-center gap-1.5 bg-cream text-caramel-900 shadow-sm'
-                    : 'min-h-[42px] rounded-lg text-xs sm:text-sm font-bold transition tap-active flex items-center justify-center gap-1.5 text-caramel-200 hover:bg-caramel-800/70';
-            });
-            document.getElementById('orderBottomBar').classList.toggle('hidden', tab !== 'order');
-
-            if (tab === 'verify') renderVerifyTab();
-            if (tab === 'history') renderHistoryAndStats();
-        }
-
-        function updatePendingBadge() {
-            const pending = orders.filter(o => o.status !== '已核對出貨').length;
-            const badge = document.getElementById('pendingBadge');
-            badge.textContent = pending;
-            badge.classList.toggle('hidden', pending === 0);
-        }
-
-        // ================= 分頁一：填寫落貨 =================
-        function setBranch(branch, persist = true) {
-            draft.branch = branch;
-            ['上環', '九龍城'].forEach(b => {
-                const el = document.getElementById(`branch-${b}`);
-                el.className = b === branch
-                    ? 'min-h-[40px] rounded-lg text-sm font-bold transition tap-active bg-caramel-800 text-white shadow-sm'
-                    : 'min-h-[40px] rounded-lg text-sm font-bold transition tap-active text-stone-600 hover:bg-caramel-100';
-            });
-            if (persist) saveDraft();
-        }
-
-        function setTodayOrderDate() {
-            draft.date = todayISO();
-            document.getElementById('orderDate').value = draft.date;
-            saveDraft();
-        }
-
-        function saveDraftMeta() {
-            draft.date = document.getElementById('orderDate').value || todayISO();
-            draft.staff = document.getElementById('staffName').value;
-            draft.note = document.getElementById('orderNote').value;
-            saveDraft();
-        }
-
-        function renderRecentStaff() {
-            const bar = document.getElementById('recentStaffBar');
-            const chips = document.getElementById('recentStaffChips');
-            if (!recentStaff.length) { bar.classList.add('hidden'); return; }
-            bar.classList.remove('hidden');
-            bar.classList.add('flex');
-            chips.innerHTML = recentStaff.map(name => `
-                <button type="button" onclick="pickStaff('${escapeAttr(name)}')"
-                    class="px-2.5 py-1 rounded-lg bg-caramel-50 hover:bg-caramel-100 border border-caramel-200 text-xs font-bold text-caramel-900 tap-active">
-                    ${escapeHtml(name)}
-                </button>
-            `).join('');
-        }
-
-        function pickStaff(name) {
-            draft.staff = name;
-            document.getElementById('staffName').value = name;
-            saveDraft();
-        }
-
-        function recordRecentStaff(name) {
-            const clean = name.trim();
-            if (!clean) return;
-            recentStaff = [clean, ...recentStaff.filter(n => n !== clean)].slice(0, 6);
-            saveStaffList();
-            renderRecentStaff();
-        }
-
+        // ==================== 分類與搜尋 ====================
         function renderCategoryTabs() {
-            const selectedCount = getDraftItems().length;
-            const tabs = [
-                { key: '全部', label: '全部' },
-                { key: '已選', label: `已選 (${selectedCount})` },
-                ...CATALOG.map(c => ({ key: c.category, label: c.category }))
-            ];
-            document.getElementById('categoryTabs').innerHTML = tabs.map(t => {
-                const active = activeCategory === t.key;
-                const cls = active
-                    ? 'bg-caramel-900 text-white border-caramel-900'
-                    : 'bg-white text-stone-600 border-caramel-200 hover:bg-caramel-50';
-                return `<button type="button" onclick="selectCategory('${t.key}')" class="shrink-0 px-3.5 min-h-[36px] rounded-full text-xs sm:text-sm font-bold border transition tap-active ${cls}">${t.label}</button>`;
+            const container = document.getElementById('category-tabs');
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = activeCategory === cat;
+                let extra = '';
+                if (cat === '已選項目') {
+                    const count = Object.values(cart).filter(q => q > 0).length;
+                    extra = count > 0 ? ` (${count})` : '';
+                }
+                const cls = isActive
+                    ? 'bg-brand-700 text-white shadow-sm'
+                    : 'bg-brand-50 text-brand-700 border border-brand-200 hover:bg-brand-100';
+                return `<button onclick="setCategory('${cat}')" class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${cls}">${cat}${extra}</button>`;
             }).join('');
         }
 
-        function selectCategory(cat) {
+        function setCategory(cat) {
             activeCategory = cat;
             renderCategoryTabs();
-            renderCatalog();
+            renderProducts();
         }
 
         function clearSearch() {
-            document.getElementById('searchInput').value = '';
-            renderCatalog();
+            document.getElementById('search-input').value = '';
+            renderProducts();
         }
 
-        function resetCatalogFilters() {
-            document.getElementById('searchInput').value = '';
-            activeCategory = '全部';
-            renderCategoryTabs();
-            renderCatalog();
-        }
+        // ==================== 渲染產品列表 ====================
+        function renderProducts() {
+            const searchTerm = document.getElementById('search-input').value.trim().toLowerCase();
+            const clearBtn = document.getElementById('clear-search-btn');
+            clearBtn.classList.toggle('hidden', !searchTerm);
 
-        function setDraftQty(id, val) {
-            const n = parseInt(val, 10);
-            if (isNaN(n) || n <= 0) delete draft.quantities[id];
-            else draft.quantities[id] = n;
-            saveDraft();
-            updateDraftCard(id);
-            updateOrderSummary();
-            renderCategoryTabs();
-            if (activeCategory === '已選' && !draft.quantities[id]) renderCatalog();
-        }
-
-        function toggleQuickQty(id, q) {
-            setDraftQty(id, (draft.quantities[id] || 0) === q ? 0 : q);
-        }
-
-        function stepDraftQty(id, delta) {
-            setDraftQty(id, Math.max(0, (draft.quantities[id] || 0) + delta));
-        }
-
-        function updateDraftCard(id) {
-            const qty = draft.quantities[id] || 0;
-            const card = document.getElementById(`card-${id}`);
-            const input = document.getElementById(`input-${id}`);
-            const badge = document.getElementById(`badge-${id}`);
-            if (!card) return;
-            if (input && document.activeElement !== input) input.value = qty > 0 ? qty : '';
-            card.className = `rounded-2xl p-3 border transition shadow-sm ${qty > 0 ? 'bg-caramel-50 border-caramel-500 ring-1 ring-caramel-500/30' : 'bg-white border-caramel-100'}`;
-            if (badge) {
-                badge.textContent = `已選 ${qty}`;
-                badge.classList.toggle('hidden', qty === 0);
-            }
-            QUICK_QTY.forEach(q => {
-                const btn = document.getElementById(`q-${id}-${q}`);
-                if (!btn) return;
-                btn.className = `min-h-[40px] rounded-xl text-sm font-bold transition tap-active border ${qty === q ? 'bg-caramel-700 text-white border-caramel-700' : 'bg-cream text-stone-700 border-caramel-200 hover:bg-caramel-100'}`;
+            const filtered = PRODUCTS.filter(p => {
+                const qty = cart[p.code] || 0;
+                const matchCat = activeCategory === '全部'
+                    || (activeCategory === '已選項目' ? qty > 0 : p.category === activeCategory);
+                const matchSearch = !searchTerm
+                    || p.name.toLowerCase().includes(searchTerm)
+                    || p.code.toLowerCase().includes(searchTerm)
+                    || p.category.toLowerCase().includes(searchTerm);
+                return matchCat && matchSearch;
             });
-        }
 
-        function renderCatalog() {
-            const kw = document.getElementById('searchInput').value.trim().toLowerCase();
-            document.getElementById('clearSearchBtn').classList.toggle('hidden', !kw);
-            let html = '';
-            let count = 0;
+            const container = document.getElementById('product-list');
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-8 text-center border border-brand-100 text-brand-400">
+                        <i data-lucide="package-open" class="w-10 h-10 mx-auto mb-2 opacity-60"></i>
+                        <p class="text-sm font-medium">${activeCategory === '已選項目' ? '尚未選擇任何產品' : '找不到符合的產品'}</p>
+                    </div>`;
+                lucide.createIcons();
+                return;
+            }
 
-            CATALOG.forEach(group => {
-                if (activeCategory !== '全部' && activeCategory !== '已選' && activeCategory !== group.category) return;
-                const items = group.items.filter(item => {
-                    const qty = draft.quantities[item.id] || 0;
-                    if (activeCategory === '已選' && qty <= 0) return false;
-                    if (!kw) return true;
-                    return item.name.toLowerCase().includes(kw) || item.unit.toLowerCase().includes(kw) || group.category.toLowerCase().includes(kw);
-                });
-                if (!items.length) return;
-                count += items.length;
+            // 按分類分組
+            const groups = {};
+            filtered.forEach(p => {
+                if (!groups[p.category]) groups[p.category] = [];
+                groups[p.category].push(p);
+            });
 
-                html += `
-                    <div class="space-y-2">
-                        <h2 class="text-sm font-bold text-caramel-900 px-1 flex items-center justify-between">
-                            <span>${group.category}</span>
-                            <span class="text-xs text-stone-400 font-normal">${items.length} 款</span>
-                        </h2>
-                        <div class="space-y-2">
-                            ${items.map(item => {
-                                const qty = draft.quantities[item.id] || 0;
-                                return `
-                                    <div id="card-${item.id}" class="rounded-2xl p-3 border transition shadow-sm ${qty > 0 ? 'bg-caramel-50 border-caramel-500 ring-1 ring-caramel-500/30' : 'bg-white border-caramel-100'}">
-                                        <div class="flex items-center justify-between gap-2 mb-2.5">
-                                            <div class="min-w-0 flex items-center gap-2 flex-wrap">
-                                                <span class="text-base font-bold text-stone-800">${item.name}</span>
-                                                <span class="px-2 py-0.5 rounded-md bg-stone-100 text-stone-500 text-xs font-medium">${item.unit}</span>
-                                                <span id="badge-${item.id}" class="${qty > 0 ? '' : 'hidden'} px-2 py-0.5 rounded-md bg-caramel-600 text-white text-xs font-bold">已選 ${qty}</span>
-                                            </div>
-                                            <div class="flex items-center gap-1 bg-white rounded-xl p-1 border border-caramel-200 shrink-0">
-                                                <button type="button" onclick="stepDraftQty('${item.id}', -1)" class="w-9 h-9 rounded-lg bg-cream text-caramel-900 font-bold tap-active"><i class="fa-solid fa-minus text-xs"></i></button>
-                                                <input type="number" id="input-${item.id}" inputmode="numeric" min="0" placeholder="0" value="${qty > 0 ? qty : ''}"
-                                                    oninput="setDraftQty('${item.id}', this.value)" class="w-11 h-9 text-center text-sm font-bold text-caramel-900 bg-transparent focus:outline-none">
-                                                <button type="button" onclick="stepDraftQty('${item.id}', 1)" class="w-9 h-9 rounded-lg bg-cream text-caramel-900 font-bold tap-active"><i class="fa-solid fa-plus text-xs"></i></button>
-                                            </div>
-                                        </div>
-                                        <div class="grid grid-cols-6 gap-1.5">
-                                            ${QUICK_QTY.map(q => `
-                                                <button type="button" id="q-${item.id}-${q}" onclick="toggleQuickQty('${item.id}', ${q})"
-                                                    class="min-h-[40px] rounded-xl text-sm font-bold transition tap-active border ${qty === q ? 'bg-caramel-700 text-white border-caramel-700' : 'bg-cream text-stone-700 border-caramel-200 hover:bg-caramel-100'}">${q}</button>
-                                            `).join('')}
-                                            <button type="button" onclick="setDraftQty('${item.id}', 0)" class="min-h-[40px] rounded-xl text-xs font-bold bg-stone-100 text-stone-500 border border-stone-200 hover:bg-red-50 hover:text-red-600 tap-active">歸零</button>
-                                        </div>
+            container.innerHTML = Object.keys(groups).map(cat => {
+                const itemsHtml = groups[cat].map(p => {
+                    const qty = cart[p.code] || 0;
+                    const highlightClass = qty > 0 ? 'border-brand-400 bg-brand-50/40 ring-1 ring-brand-200' : 'border-brand-100 bg-white';
+                    return `
+                        <div class="rounded-xl border ${highlightClass} p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 transition">
+                            <div class="flex items-start justify-between sm:justify-start gap-2 min-w-0">
+                                <div>
+                                    <div class="flex items-center space-x-1.5">
+                                        <span class="text-[10px] font-mono font-bold bg-brand-100 text-brand-700 px-1.5 py-0.5 rounded">${p.code}</span>
+                                        <span class="font-semibold text-sm text-gray-800">${p.name}</span>
                                     </div>
-                                `;
-                            }).join('')}
+                                    <div class="text-[11px] text-gray-500 mt-0.5">單位：${p.unit}</div>
+                                </div>
+                            </div>
+
+                            <!-- 數量控制與快速選擇 (5, 10, 15) -->
+                            <div class="flex items-center justify-between sm:justify-end gap-2">
+                                <div class="flex items-center space-x-1">
+                                    <button onclick="addQty('${p.code}', 5)" class="px-2 py-1 rounded-lg bg-brand-100 hover:bg-brand-200 text-brand-800 text-[11px] font-bold transition">+5</button>
+                                    <button onclick="addQty('${p.code}', 10)" class="px-2 py-1 rounded-lg bg-brand-100 hover:bg-brand-200 text-brand-800 text-[11px] font-bold transition">+10</button>
+                                    <button onclick="addQty('${p.code}', 15)" class="px-2 py-1 rounded-lg bg-brand-100 hover:bg-brand-200 text-brand-800 text-[11px] font-bold transition">+15</button>
+                                </div>
+                                <div class="flex items-center border border-brand-200 rounded-xl bg-white overflow-hidden">
+                                    <button onclick="addQty('${p.code}', -1)" class="w-8 h-8 flex items-center justify-center text-brand-700 hover:bg-brand-50 font-bold text-base">−</button>
+                                    <input type="number" min="0" value="${qty}" onchange="setQty('${p.code}', this.value)" class="w-11 h-8 text-center text-sm font-bold text-brand-900 focus:outline-none">
+                                    <button onclick="addQty('${p.code}', 1)" class="w-8 h-8 flex items-center justify-center text-brand-700 hover:bg-brand-50 font-bold text-base">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="space-y-2">
+                        <h3 class="text-xs font-bold text-brand-700 uppercase tracking-wider px-1 flex items-center space-x-1.5">
+                            <span class="w-1.5 h-3.5 bg-brand-500 rounded-full inline-block"></span>
+                            <span>${cat}</span>
+                            <span class="text-brand-400 font-normal">(${groups[cat].length})</span>
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                            ${itemsHtml}
                         </div>
                     </div>
                 `;
+            }).join('');
+        }
+
+        function addQty(code, delta) {
+            const current = cart[code] || 0;
+            const next = Math.max(0, current + delta);
+            if (next === 0) delete cart[code];
+            else cart[code] = next;
+            updateAfterQtyChange();
+        }
+
+        function setQty(code, value) {
+            const next = Math.max(0, parseInt(value, 10) || 0);
+            if (next === 0) delete cart[code];
+            else cart[code] = next;
+            updateAfterQtyChange();
+        }
+
+        function updateAfterQtyChange() {
+            renderCategoryTabs();
+            renderProducts();
+            updateSummary();
+        }
+
+        function updateSummary() {
+            const entries = Object.entries(cart).filter(([, q]) => q > 0);
+            const itemCount = entries.length;
+            const totalQty = entries.reduce((sum, [, q]) => sum + q, 0);
+            document.getElementById('summary-item-count').textContent = itemCount;
+            document.getElementById('summary-total-qty').textContent = totalQty;
+        }
+
+        function clearCurrentOrder() {
+            if (Object.keys(cart).length === 0) return;
+            cart = {};
+            document.getElementById('order-note').value = '';
+            updateAfterQtyChange();
+            showToast('已清空目前落單內容');
+        }
+
+        // ==================== 預覽、WhatsApp 文字與儲存 ====================
+        function getSelectedItems() {
+            return PRODUCTS
+                .filter(p => (cart[p.code] || 0) > 0)
+                .map(p => ({
+                    code: p.code,
+                    category: p.category,
+                    name: p.name,
+                    unit: p.unit,
+                    qty: cart[p.code],
+                    shippedQty: undefined
+                }));
+        }
+
+        function buildWhatsAppText(order) {
+            let text = `【酥妃皇后店面-落貨表】\n`;
+            text += `分店：${order.branch}\n`;
+            text += `日期：${order.date}\n`;
+            text += `同事：${order.staff}\n`;
+            if (order.note) text += `備註：${order.note}\n`;
+            text += `━━━━━━━━━━━━━━\n`;
+
+            const groups = {};
+            order.items.forEach(item => {
+                if (!groups[item.category]) groups[item.category] = [];
+                groups[item.category].push(item);
             });
 
-            document.getElementById('catalogContainer').innerHTML = html;
-            document.getElementById('emptyCatalogState').classList.toggle('hidden', count > 0);
-        }
-
-        function getDraftItems() {
-            const list = [];
-            CATALOG.forEach(g => g.items.forEach(i => {
-                const qty = draft.quantities[i.id] || 0;
-                if (qty > 0) list.push({ id: i.id, category: g.category, name: i.name, unit: i.unit, qty });
-            }));
-            return list;
-        }
-
-        function updateOrderSummary() {
-            const list = getDraftItems();
-            const units = list.reduce((s, i) => s + i.qty, 0);
-            document.getElementById('badgeTypes').textContent = list.length;
-            document.getElementById('summaryTypes').textContent = list.length;
-            document.getElementById('summaryUnits').textContent = units;
-        }
-
-        function buildOrderText(orderObj) {
-            const lines = [
-                '📦【酥妃皇后-店鋪包裝落貨表】',
-                orderObj.id ? `🧾 單號：${orderObj.id}` : null,
-                `🏪 取貨分店：${orderObj.branch}`,
-                `📅 落貨日子：${orderObj.date}`,
-                `👤 落貨同事：${orderObj.staff || '未填寫'}`,
-                orderObj.note ? `📝 備註：${orderObj.note}` : null,
-                '━━━━━━━━━━━━━━'
-            ].filter(Boolean);
-
-            const grouped = {};
-            orderObj.items.forEach(i => {
-                if (!grouped[i.category]) grouped[i.category] = [];
-                grouped[i.category].push(i);
-            });
-            Object.keys(grouped).forEach(cat => {
-                lines.push(`\n【${cat}】`);
-                grouped[cat].forEach(i => lines.push(`• ${i.name}：${i.qty} ${i.unit}`));
-            });
-            const total = orderObj.items.reduce((s, i) => s + i.qty, 0);
-            lines.push('\n━━━━━━━━━━━━━━', `共 ${orderObj.items.length} 款，合共 ${total} 件`);
-            return lines.join('\n');
-        }
-
-        function validateDraft() {
-            if (!getDraftItems().length) { toast('請先選擇最少一樣貨品', 'warn'); return false; }
-            if (!draft.staff.trim()) { toast('請填寫「落貨同事」', 'warn'); document.getElementById('staffName').focus(); return false; }
-            return true;
-        }
-
-        function createOrderRecordFromDraft(channel) {
-            const items = getDraftItems().map(i => ({
-                ...i,
-                checked: false,
-                actualQty: i.qty
-            }));
-            const now = new Date();
-            const order = {
-                id: 'SFQ-' + now.getFullYear().toString().slice(-2) +
-                    String(now.getMonth() + 1).padStart(2, '0') +
-                    String(now.getDate()).padStart(2, '0') + '-' +
-                    String(now.getHours()).padStart(2, '0') +
-                    String(now.getMinutes()).padStart(2, '0') +
-                    String(now.getSeconds()).padStart(2, '0'),
-                createdAt: now.toISOString(),
-                channel,
-                branch: draft.branch,
-                date: draft.date || todayISO(),
-                staff: draft.staff.trim(),
-                note: draft.note.trim(),
-                status: '待核對出貨',
-                verifiedAt: null,
-                items
-            };
-            orders.unshift(order);
-            saveOrders();
-            recordRecentStaff(order.staff);
-            updatePendingBadge();
-            return order;
-        }
-
-        function submitOrderWhatsApp() {
-            if (!validateDraft()) return;
-            const order = createOrderRecordFromDraft('WhatsApp');
-            const text = buildOrderText(order);
-            const phone = (settings.whatsappPhone || '').replace(/[^\d]/g, '');
-            const url = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(text)}` : `https://wa.me/?text=${encodeURIComponent(text)}`;
-            closeModal('previewModal');
-            window.open(url, '_blank');
-            toast(`已建立訂單 ${order.id} 並開啟 WhatsApp`, 'ok');
-        }
-
-        async function submitOrderSheets() {
-            if (!validateDraft()) return;
-            if (!settings.sheetsUrl) {
-                toast('請先於「設定」填入 Google Sheets 網址', 'warn');
-                openSettingsModal();
-                return;
-            }
-            const order = createOrderRecordFromDraft('Google Sheets');
-            toast('正在上傳至 Google Sheets...', 'loading');
-            try {
-                await fetch(settings.sheetsUrl, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ action: 'create_order', order })
+            Object.keys(groups).forEach(cat => {
+                text += `\n【${cat}】\n`;
+                groups[cat].forEach(item => {
+                    text += `• [${item.code}] ${item.name}：${item.qty} ${item.unit}\n`;
                 });
-                closeModal('previewModal');
-                toast(`已建立訂單 ${order.id} 並上傳雲端`, 'ok');
-            } catch (err) {
-                console.error(err);
-                toast('上傳失敗，請檢查網址或網絡', 'err');
-            }
+            });
+
+            text += `\n━━━━━━━━━━━━━━\n`;
+            text += `共 ${order.items.length} 項 / 總計 ${order.items.reduce((s, i) => s + i.qty, 0)} 件`;
+            return text;
         }
 
         function openPreviewModal() {
-            if (!getDraftItems().length) { toast('尚未選擇任何貨品', 'warn'); return; }
-            document.getElementById('previewText').textContent = buildOrderText({
-                branch: draft.branch,
-                date: draft.date || todayISO(),
-                staff: draft.staff.trim() || '未填寫',
-                note: draft.note.trim(),
-                items: getDraftItems()
-            });
-            document.getElementById('previewModal').classList.remove('hidden');
+            const staff = document.getElementById('order-staff').value.trim();
+            const date = document.getElementById('order-date').value;
+            const note = document.getElementById('order-note').value.trim();
+            const items = getSelectedItems();
+
+            if (!date) { showToast('請選擇落單日子'); return; }
+            if (!staff) { showToast('請輸入落單同事名稱'); document.getElementById('order-staff').focus(); return; }
+            if (items.length === 0) { showToast('請至少選擇一項產品'); return; }
+
+            localStorage.setItem('sophie_queen_last_staff', staff);
+
+            const tempOrder = { branch: currentBranch, date, staff, note, items };
+            document.getElementById('prev-branch').textContent = currentBranch;
+            document.getElementById('prev-date').textContent = date;
+            document.getElementById('prev-staff').textContent = staff;
+            document.getElementById('prev-note').textContent = note || '無';
+            document.getElementById('whatsapp-text-preview').value = buildWhatsAppText(tempOrder);
+
+            const statusEl = document.getElementById('sheet-upload-status');
+            statusEl.classList.add('hidden');
+
+            document.getElementById('modal-preview').classList.remove('hidden');
+            lucide.createIcons();
         }
 
-        function copyDraftText() {
-            if (!getDraftItems().length) { toast('尚未選擇任何貨品', 'warn'); return; }
-            copyText(buildOrderText({
-                branch: draft.branch,
-                date: draft.date || todayISO(),
-                staff: draft.staff.trim() || '未填寫',
-                note: draft.note.trim(),
-                items: getDraftItems()
-            }), '已複製落貨單文字');
+        function copyWhatsAppText() {
+            const textarea = document.getElementById('whatsapp-text-preview');
+            textarea.select();
+            document.execCommand('copy');
+            showToast('已複製 WhatsApp 落單文字');
         }
 
-        function exportDraftCSV() {
-            const list = getDraftItems();
-            if (!list.length) { toast('尚未選擇任何貨品', 'warn'); return; }
-            downloadCSV(
-                ['取貨分店', '落貨日子', '落貨同事', '分類', '貨品名稱', '數量', '單位', '備註'],
-                list.map(i => [draft.branch, draft.date || todayISO(), draft.staff.trim(), i.category, i.name, i.qty, i.unit, draft.note.trim()]),
-                `酥妃皇后-店鋪包裝落貨表_${draft.branch}_${draft.date || todayISO()}.csv`
-            );
-        }
-
-        function openClearDraftModal() {
-            if (!getDraftItems().length) { toast('目前已是空的', 'warn'); return; }
-            document.getElementById('clearDraftModal').classList.remove('hidden');
-        }
-
-        function confirmClearDraft() {
-            draft.quantities = {};
-            saveDraft();
-            closeModal('clearDraftModal');
-            renderCatalog();
-            renderCategoryTabs();
-            updateOrderSummary();
-            toast('已清空落貨數量', 'ok');
-        }
-
-        // ================= 分頁二：核對出貨 =================
-        function renderVerifyTab() {
-            const select = document.getElementById('verifyOrderSelect');
-            const summary = document.getElementById('verifyOrderSummary');
-            const listEl = document.getElementById('verifyItemsContainer');
-            const shareBar = document.getElementById('verifyShareBar');
-            const emptyEl = document.getElementById('verifyEmptyState');
-
-            if (!orders.length) {
-                select.innerHTML = '';
-                summary.classList.add('hidden');
-                listEl.innerHTML = '';
-                shareBar.classList.add('hidden');
-                emptyEl.classList.remove('hidden');
-                return;
-            }
-            emptyEl.classList.add('hidden');
-
-            const sorted = [...orders].sort((a, b) => {
-                const aPend = a.status !== '已核對出貨' ? 0 : 1;
-                const bPend = b.status !== '已核對出貨' ? 0 : 1;
-                if (aPend !== bPend) return aPend - bPend;
-                return b.createdAt.localeCompare(a.createdAt);
-            });
-
-            if (!currentVerifyOrderId || !orders.some(o => o.id === currentVerifyOrderId)) {
-                currentVerifyOrderId = sorted[0].id;
-            }
-
-            select.innerHTML = sorted.map(o => {
-                const tag = o.status === '已核對出貨' ? '✅ 已核對' : '⏳ 待核對';
-                return `<option value="${o.id}" ${o.id === currentVerifyOrderId ? 'selected' : ''}>${tag} | ${o.date} ${o.branch} (${o.id})</option>`;
-            }).join('');
-
-            loadVerifyOrder(currentVerifyOrderId);
-        }
-
-        function loadVerifyOrder(orderId) {
-            currentVerifyOrderId = orderId;
-            const order = orders.find(o => o.id === orderId);
-            const summary = document.getElementById('verifyOrderSummary');
-            const listEl = document.getElementById('verifyItemsContainer');
-            const shareBar = document.getElementById('verifyShareBar');
-            if (!order) return;
-
-            summary.classList.remove('hidden');
-            shareBar.classList.remove('hidden');
-
-            document.getElementById('verifyOrderId').textContent = order.id;
-            const badge = document.getElementById('verifyStatusBadge');
-            if (order.status === '已核對出貨') {
-                badge.textContent = '已核對出貨';
-                badge.className = 'text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800';
-            } else {
-                badge.textContent = '待核對出貨';
-                badge.className = 'text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800';
-            }
-            document.getElementById('verifyBranch').textContent = order.branch;
-            document.getElementById('verifyDate').textContent = order.date;
-            document.getElementById('verifyStaff').textContent = order.staff || '未填寫';
-
-            const checkedCount = order.items.filter(i => i.checked).length;
-            const diffCount = order.items.filter(i => (Number(i.actualQty) || 0) !== i.qty).length;
-            document.getElementById('verifyProgressText').textContent = `已點收 ${checkedCount} / ${order.items.length} 項`;
-            const diffEl = document.getElementById('verifyDiffCount');
-            diffEl.textContent = diffCount === 0 ? '無差異' : `${diffCount} 項有差異`;
-            diffEl.className = `text-sm font-extrabold ${diffCount === 0 ? 'text-sheets' : 'text-red-600'}`;
-
-            listEl.innerHTML = order.items.map((item, idx) => {
-                const actual = Number(item.actualQty) || 0;
-                const diff = actual - item.qty;
-                let diffBadge = `<span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold">相符</span>`;
-                if (diff < 0) diffBadge = `<span class="px-2 py-0.5 rounded-md bg-red-100 text-red-700 text-xs font-bold">少 ${Math.abs(diff)}</span>`;
-                if (diff > 0) diffBadge = `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-xs font-bold">多 ${diff}</span>`;
-
-                return `
-                    <div class="bg-white rounded-2xl p-3 border ${item.checked ? 'border-sheets/60 bg-emerald-50/30' : 'border-caramel-100'} shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                        <label class="flex items-start gap-3 cursor-pointer min-w-0 flex-1">
-                            <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleVerifyCheck(${idx}, this.checked)"
-                                class="mt-1 w-6 h-6 rounded-lg accent-emerald-600 shrink-0 cursor-pointer">
-                            <div class="min-w-0">
-                                <div class="flex items-center gap-2 flex-wrap">
-                                    <span class="text-sm sm:text-base font-bold text-stone-800">${escapeHtml(item.name)}</span>
-                                    <span class="text-xs text-stone-500 bg-stone-100 px-2 py-0.5 rounded-md">${escapeHtml(item.unit)}</span>
-                                    ${diffBadge}
-                                </div>
-                                <div class="text-xs text-stone-500 mt-0.5">落貨數量：<strong class="text-caramel-900">${item.qty}</strong></div>
-                            </div>
-                        </label>
-
-                        <div class="flex items-center gap-1.5 bg-cream rounded-xl p-1 border border-caramel-200 self-end sm:self-center shrink-0">
-                            <span class="text-[11px] font-bold text-stone-500 px-1.5">實出</span>
-                            <button type="button" onclick="stepVerifyActual(${idx}, -1)" class="w-9 h-9 rounded-lg bg-white text-caramel-900 font-bold tap-active"><i class="fa-solid fa-minus text-xs"></i></button>
-                            <input type="number" inputmode="numeric" min="0" value="${actual}"
-                                onchange="setVerifyActual(${idx}, this.value)" class="w-12 h-9 text-center text-sm font-bold text-caramel-900 bg-white rounded-lg border border-caramel-200">
-                            <button type="button" onclick="stepVerifyActual(${idx}, 1)" class="w-9 h-9 rounded-lg bg-white text-caramel-900 font-bold tap-active"><i class="fa-solid fa-plus text-xs"></i></button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function toggleVerifyCheck(idx, checked) {
-            const order = orders.find(o => o.id === currentVerifyOrderId);
-            if (!order) return;
-            order.items[idx].checked = checked;
-            saveOrders();
-            loadVerifyOrder(order.id);
-        }
-
-        function setVerifyActual(idx, val) {
-            const order = orders.find(o => o.id === currentVerifyOrderId);
-            if (!order) return;
-            order.items[idx].actualQty = Math.max(0, parseInt(val, 10) || 0);
-            saveOrders();
-            loadVerifyOrder(order.id);
-        }
-
-        function stepVerifyActual(idx, delta) {
-            const order = orders.find(o => o.id === currentVerifyOrderId);
-            if (!order) return;
-            order.items[idx].actualQty = Math.max(0, (Number(order.items[idx].actualQty) || 0) + delta);
-            saveOrders();
-            loadVerifyOrder(order.id);
-        }
-
-        function verifyCheckAll() {
-            const order = orders.find(o => o.id === currentVerifyOrderId);
-            if (!order) return;
-            order.items.forEach(i => i.checked = true);
-            saveOrders();
-            loadVerifyOrder(order.id);
-            toast('已全部勾選點收', 'ok');
-        }
-
-        function verifyFillOrderedQty() {
-            const order = orders.find(o => o.id === currentVerifyOrderId);
-            if (!order) return;
-            order.items.forEach(i => { i.actualQty = i.qty; i.checked = true; });
-            saveOrders();
-            loadVerifyOrder(order.id);
-            toast('已按落貨數量填入並勾選', 'ok');
-        }
-
-        function saveVerifyProgress(silent = false) {
-            saveOrders();
-            if (!silent) toast('已儲存核對進度', 'ok');
-        }
-
-        async function markOrderVerified() {
-            const order = orders.find(o => o.id === currentVerifyOrderId);
-            if (!order) return;
-            order.status = '已核對出貨';
-            order.verifiedAt = new Date().toISOString();
-            saveOrders();
-            updatePendingBadge();
-            loadVerifyOrder(order.id);
-            toast(`訂單 ${order.id} 已更新為「已核對出貨」`, 'ok');
-
-            if (settings.sheetsUrl) {
-                try {
-                    await fetch(settings.sheetsUrl, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({ action: 'verify_order', order })
-                    });
-                } catch (e) { console.warn('雲端同步核對結果失敗', e); }
-            }
-        }
-
-        function buildVerifyText(order) {
-            const lines = [
-                '✅【酥妃皇后-核對出貨結果】',
-                `🧾 單號：${order.id}`,
-                `🏪 分店：${order.branch}｜📅 ${order.date}`,
-                `👤 落貨同事：${order.staff || '未填寫'}`,
-                `📌 狀態：${order.status}`,
-                '━━━━━━━━━━━━━━'
-            ];
-            order.items.forEach(i => {
-                const actual = Number(i.actualQty) || 0;
-                const diff = actual - i.qty;
-                const diffStr = diff === 0 ? '相符' : (diff < 0 ? `少 ${Math.abs(diff)}` : `多 ${diff}`);
-                lines.push(`${i.checked ? '☑' : '☐'} ${i.name}：落貨 ${i.qty} / 實出 ${actual} ${i.unit}（${diffStr}）`);
-            });
-            return lines.join('\n');
-        }
-
-        function copyVerifyText() {
-            const order = orders.find(o => o.id === currentVerifyOrderId);
-            if (!order) return;
-            copyText(buildVerifyText(order), '已複製核對結果文字');
-        }
-
-        function sendVerifyWhatsApp() {
-            const order = orders.find(o => o.id === currentVerifyOrderId);
-            if (!order) return;
-            const phone = (settings.whatsappPhone || '').replace(/[^\d]/g, '');
-            const text = buildVerifyText(order);
-            const url = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(text)}` : `https://wa.me/?text=${encodeURIComponent(text)}`;
+        function sendWhatsApp() {
+            const text = document.getElementById('whatsapp-text-preview').value;
+            const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
             window.open(url, '_blank');
         }
 
-        // ================= 分頁三：歷史紀錄及統計 =================
-        function getFilteredOrders() {
-            const branch = document.getElementById('histBranch').value;
-            const start = document.getElementById('histStartDate').value;
-            const end = document.getElementById('histEndDate').value;
-            const status = document.getElementById('histStatus').value;
+        async function submitOrder() {
+            const staff = document.getElementById('order-staff').value.trim();
+            const date = document.getElementById('order-date').value;
+            const note = document.getElementById('order-note').value.trim();
+            const items = getSelectedItems();
 
-            return orders.filter(o => {
-                if (branch !== '全部' && o.branch !== branch) return false;
-                if (status !== '全部' && o.status !== status) return false;
+            const orderId = `SQ-${date.replace(/-/g, '')}-${String(Date.now()).slice(-4)}`;
+            const newOrder = {
+                id: orderId,
+                date,
+                branch: currentBranch,
+                staff,
+                note,
+                items,
+                status: '待核對',
+                createdAt: new Date().toISOString()
+            };
+
+            const btn = document.getElementById('btn-submit-order');
+            const statusEl = document.getElementById('sheet-upload-status');
+            btn.disabled = true;
+            btn.innerHTML = `<span class="animate-spin inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full"></span><span>處理中...</span>`;
+
+            // 儲存到本地歷史記錄
+            orderHistory.unshift(newOrder);
+            localStorage.setItem('sophie_queen_orders', JSON.stringify(orderHistory));
+
+            // 若有設定 Google Sheets Webhook 則自動上傳
+            if (gasWebhookUrl) {
+                try {
+                    await fetch(gasWebhookUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain' },
+                        body: JSON.stringify(newOrder)
+                    });
+                    statusEl.className = 'text-xs p-2.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200';
+                    statusEl.textContent = '已儲存至本地歷史記錄，並已觸發自動上傳至 Google Sheets（分店工作表：' + currentBranch + '）。';
+                } catch (err) {
+                    statusEl.className = 'text-xs p-2.5 rounded-xl bg-amber-50 text-amber-700 border border-amber-200';
+                    statusEl.textContent = '已儲存至本地，但上傳 Google Sheets 時發生網路錯誤。';
+                }
+            } else {
+                statusEl.className = 'text-xs p-2.5 rounded-xl bg-blue-50 text-blue-700 border border-blue-200';
+                statusEl.textContent = '已成功儲存至「歷史記錄」！（如需自動上傳 Google Sheets，請於右上角「雲端設定」輸入網址）';
+            }
+
+            btn.disabled = false;
+            btn.innerHTML = `<i data-lucide="cloud-upload" class="w-4 h-4"></i><span>儲存並上傳</span>`;
+            lucide.createIcons();
+
+            // 清空購物車
+            cart = {};
+            document.getElementById('order-note').value = '';
+            updateAfterQtyChange();
+            showToast(`落單已儲存（${orderId}）`);
+
+            setTimeout(() => {
+                closeModal('modal-preview');
+            }, 1400);
+        }
+
+        // ==================== 歷史記錄與篩選 ====================
+        async function syncFromGoogleSheets(silent = false) {
+            if (!gasWebhookUrl) {
+                if (!silent) showToast('請先於右上角「雲端設定」輸入 Google Sheets 網址');
+                return;
+            }
+            const btn = document.getElementById('btn-sync-cloud');
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = `<span class="animate-spin inline-block w-3.5 h-3.5 border-2 border-brand-600 border-t-transparent rounded-full"></span><span>同步中...</span>`;
+            }
+            try {
+                const res = await fetch(gasWebhookUrl);
+                const data = await res.json();
+                if (data.status === 'ok' && Array.isArray(data.orders)) {
+                    orderHistory = data.orders;
+                    localStorage.setItem('sophie_queen_orders', JSON.stringify(orderHistory));
+                    renderHistory();
+                    if (!silent) showToast(`已從雲端同步 ${data.orders.length} 筆記錄`);
+                } else {
+                    if (!silent) showToast('同步失敗：請確認 Apps Script 已更新並重新部署');
+                }
+            } catch (err) {
+                if (!silent) showToast('無法連線至 Google Sheets，請檢查網址或部署權限');
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = `<i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i><span>同步雲端</span>`;
+                    lucide.createIcons();
+                }
+            }
+        }
+
+        function getFilteredHistory() {
+            const start = document.getElementById('filter-start-date').value;
+            const end = document.getElementById('filter-end-date').value;
+            const branch = document.getElementById('filter-branch').value;
+
+            return orderHistory.filter(o => {
                 if (start && o.date < start) return false;
                 if (end && o.date > end) return false;
+                if (branch !== '全部' && o.branch !== branch) return false;
                 return true;
             });
         }
 
-        function resetHistoryFilters() {
-            document.getElementById('histBranch').value = '全部';
-            document.getElementById('histStartDate').value = '';
-            document.getElementById('histEndDate').value = '';
-            document.getElementById('histStatus').value = '全部';
-            document.getElementById('statCategoryFilter').value = '全部';
-            renderHistoryAndStats();
-        }
+        function renderHistory() {
+            const list = getFilteredHistory();
+            const container = document.getElementById('history-list');
 
-        function renderHistoryAndStats() {
-            const filtered = getFilteredOrders();
-            const verifiedCount = filtered.filter(o => o.status === '已核對出貨').length;
-            const totalUnits = filtered.reduce((sum, o) => sum + o.items.reduce((s, i) => s + (Number(i.qty) || 0), 0), 0);
+            const matchedCount = list.filter(o => o.status === '核對相符').length;
+            const pendingCount = list.length - matchedCount;
+            document.getElementById('stat-total-orders').textContent = list.length;
+            document.getElementById('stat-matched-orders').textContent = matchedCount;
+            document.getElementById('stat-pending-orders').textContent = pendingCount;
 
-            document.getElementById('statOrderCount').textContent = filtered.length;
-            document.getElementById('statVerifiedCount').textContent = verifiedCount;
-            document.getElementById('statTotalUnits').textContent = totalUnits;
-
-            renderItemStatsTable(filtered);
-
-            const listEl = document.getElementById('historyOrdersList');
-            if (!filtered.length) {
-                listEl.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-sm text-stone-400 border border-caramel-100">沒有符合篩選條件的歷史訂單</div>`;
+            if (list.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-10 text-center border border-brand-100 text-brand-400">
+                        <i data-lucide="calendar-x" class="w-10 h-10 mx-auto mb-2 opacity-60"></i>
+                        <p class="text-sm font-medium">此日期範圍內沒有落單記錄</p>
+                    </div>`;
+                lucide.createIcons();
                 return;
             }
 
-            listEl.innerHTML = filtered.map(o => {
-                const total = o.items.reduce((s, i) => s + (Number(i.qty) || 0), 0);
-                const statusCls = o.status === '已核對出貨' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800';
+            container.innerHTML = list.map(o => {
+                let badgeClass = 'bg-amber-100 text-amber-800';
+                if (o.status === '核對相符') badgeClass = 'bg-emerald-100 text-emerald-800';
+                else if (o.status === '數量有差異') badgeClass = 'bg-red-100 text-red-800';
+
+                const totalQty = o.items.reduce((s, i) => s + i.qty, 0);
                 return `
-                    <div class="bg-white rounded-2xl p-4 border border-caramel-100 shadow-sm space-y-2.5">
+                    <div class="bg-white rounded-2xl border border-brand-100 shadow-sm p-4 space-y-3">
                         <div class="flex items-start justify-between gap-2">
                             <div>
-                                <div class="flex items-center gap-2 flex-wrap">
-                                    <span class="font-mono text-xs font-bold text-caramel-900">${o.id}</span>
-                                    <span class="text-xs font-bold px-2 py-0.5 rounded-lg ${statusCls}">${o.status}</span>
+                                <div class="flex items-center space-x-2">
+                                    <span class="font-bold text-sm text-brand-900">${o.branch}</span>
+                                    <span class="text-xs text-gray-500">${o.date}</span>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeClass}">${o.status}</span>
                                 </div>
-                                <div class="text-sm font-bold text-stone-800 mt-1">${o.branch} · ${o.date} · ${escapeHtml(o.staff || '未填寫')}</div>
-                                <div class="text-xs text-stone-500">共 ${o.items.length} 款，合共 ${total} 件${o.note ? `｜備註：${escapeHtml(o.note)}` : ''}</div>
+                                <div class="text-xs text-gray-500 mt-1">單號：${o.id} ｜ 同事：${o.staff}</div>
+                                ${o.note ? `<div class="text-xs text-brand-700 mt-0.5">備註：${o.note}</div>` : ''}
+                            </div>
+                            <div class="text-right">
+                                <div class="text-xs text-gray-500">${o.items.length} 項</div>
+                                <div class="font-bold text-brand-800 text-sm">共 ${totalQty} 件</div>
                             </div>
                         </div>
 
-                        <details class="bg-cream/60 rounded-xl border border-caramel-100 px-3 py-2 text-xs">
-                            <summary class="font-bold text-caramel-800 cursor-pointer">展開貨品明細</summary>
-                            <ul class="mt-2 space-y-1 text-stone-700">
-                                ${o.items.map(i => `<li>• [${escapeHtml(i.category)}] ${escapeHtml(i.name)}：<strong>${i.qty}</strong> ${escapeHtml(i.unit)}（實出：${i.actualQty ?? i.qty}）</li>`).join('')}
-                            </ul>
-                        </details>
-
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-1">
-                            <button type="button" onclick="jumpToVerify('${o.id}')" class="min-h-[40px] rounded-xl bg-caramel-800 text-white text-xs font-bold tap-active">
-                                <i class="fa-solid fa-clipboard-check mr-1"></i>核對出貨
-                            </button>
-                            <button type="button" onclick="copyOrderById('${o.id}')" class="min-h-[40px] rounded-xl bg-caramel-100 text-caramel-900 text-xs font-bold tap-active">
-                                <i class="fa-regular fa-copy mr-1"></i>複製文字
-                            </button>
-                            <button type="button" onclick="resendOrderWhatsApp('${o.id}')" class="min-h-[40px] rounded-xl bg-whatsapp text-white text-xs font-bold tap-active">
-                                <i class="fa-brands fa-whatsapp mr-1"></i>傳送 WhatsApp
-                            </button>
-                            <button type="button" onclick="deleteOrderById('${o.id}')" class="min-h-[40px] rounded-xl bg-stone-100 hover:bg-red-50 text-stone-600 hover:text-red-600 text-xs font-bold tap-active">
-                                <i class="fa-solid fa-trash-can mr-1"></i>刪除
+                        <div class="flex items-center justify-end space-x-2 pt-2 border-t border-brand-50">
+                            <button onclick="deleteOrder('${o.id}')" class="px-2.5 py-1.5 rounded-lg text-xs text-red-500 hover:bg-red-50 transition">刪除</button>
+                            <button onclick="openVerifyModal('${o.id}')" class="px-3.5 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold flex items-center space-x-1 transition">
+                                <i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i>
+                                <span>核對出貨</span>
                             </button>
                         </div>
                     </div>
                 `;
             }).join('');
+            lucide.createIcons();
         }
 
-        function computeItemStats(filteredOrders) {
-            const catFilter = document.getElementById('statCategoryFilter').value;
-            const map = new Map();
-            filteredOrders.forEach(o => {
-                o.items.forEach(i => {
-                    if (catFilter !== '全部' && i.category !== catFilter) return;
-                    const key = `${i.category}||${i.name}||${i.unit}`;
-                    const prev = map.get(key) || { category: i.category, name: i.name, unit: i.unit, totalQty: 0 };
-                    prev.totalQty += Number(i.qty) || 0;
-                    map.set(key, prev);
+        function deleteOrder(orderId) {
+            orderHistory = orderHistory.filter(o => o.id !== orderId);
+            localStorage.setItem('sophie_queen_orders', JSON.stringify(orderHistory));
+            renderHistory();
+            showToast('已刪除該筆記錄');
+        }
+
+        // ==================== 核對出貨數量 ====================
+        function openVerifyModal(orderId) {
+            verifyingOrderId = orderId;
+            const order = orderHistory.find(o => o.id === orderId);
+            if (!order) return;
+
+            document.getElementById('verify-meta').textContent = `${order.branch} ｜ ${order.date} ｜ 同事：${order.staff} ｜ ${order.id}`;
+            renderVerifyTable(order);
+            document.getElementById('modal-verify').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function renderVerifyTable(order) {
+            const tbody = document.getElementById('verify-table-body');
+            let matched = 0;
+            let diff = 0;
+            let pending = 0;
+
+            tbody.innerHTML = order.items.map((item, idx) => {
+                const shipped = item.shippedQty !== undefined ? item.shippedQty : '';
+                let statusHtml = '<span class="text-gray-400 text-[11px]">待輸入</span>';
+                if (shipped !== '') {
+                    if (Number(shipped) === item.qty) {
+                        statusHtml = '<span class="text-emerald-600 font-bold text-[11px]">相符 ✓</span>';
+                        matched++;
+                    } else {
+                        const delta = Number(shipped) - item.qty;
+                        statusHtml = `<span class="text-red-600 font-bold text-[11px]">差異 (${delta > 0 ? '+' : ''}${delta})</span>`;
+                        diff++;
+                    }
+                } else {
+                    pending++;
+                }
+
+                return `
+                    <tr>
+                        <td class="py-2.5 px-3">
+                            <span class="text-[10px] font-mono bg-brand-100 text-brand-700 px-1 rounded mr-1">${item.code}</span>
+                            <span class="font-medium text-gray-800">${item.name}</span>
+                            <span class="text-[11px] text-gray-400">(${item.unit})</span>
+                        </td>
+                        <td class="py-2.5 px-2 text-center font-bold text-brand-900">${item.qty}</td>
+                        <td class="py-2.5 px-2 text-center">
+                            <input type="number" min="0" value="${shipped}" onchange="updateShippedQty(${idx}, this.value)" placeholder="輸入" class="w-16 py-1 px-2 text-center rounded-lg border border-brand-300 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        </td>
+                        <td class="py-2.5 px-2 text-center">${statusHtml}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            const summary = document.getElementById('verify-summary-badge');
+            if (diff > 0) summary.innerHTML = `<span class="text-red-600">發現 ${diff} 項數量有差異</span>`;
+            else if (pending === 0) summary.innerHTML = `<span class="text-emerald-600">全部 ${matched} 項核對相符 ✓</span>`;
+            else summary.innerHTML = `<span class="text-amber-600">已核對 ${matched} 項，尚餘 ${pending} 項</span>`;
+        }
+
+        function updateShippedQty(idx, val) {
+            const order = orderHistory.find(o => o.id === verifyingOrderId);
+            if (!order) return;
+            order.items[idx].shippedQty = val === '' ? undefined : Math.max(0, parseInt(val, 10) || 0);
+            renderVerifyTable(order);
+        }
+
+        function fillAllShippedAsOrdered() {
+            const order = orderHistory.find(o => o.id === verifyingOrderId);
+            if (!order) return;
+            order.items.forEach(item => { item.shippedQty = item.qty; });
+            renderVerifyTable(order);
+        }
+
+        function saveVerification() {
+            const order = orderHistory.find(o => o.id === verifyingOrderId);
+            if (!order) return;
+
+            const hasPending = order.items.some(i => i.shippedQty === undefined);
+            const hasDiff = order.items.some(i => i.shippedQty !== undefined && i.shippedQty !== i.qty);
+
+            if (hasDiff) order.status = '數量有差異';
+            else if (!hasPending) order.status = '核對相符';
+            else order.status = '核對中';
+
+            localStorage.setItem('sophie_queen_orders', JSON.stringify(orderHistory));
+            closeModal('modal-verify');
+            renderHistory();
+            showToast(`已更新核對狀態：${order.status}`);
+        }
+
+        // ==================== 匯出 CSV (方便月結) ====================
+        function exportHistoryCSV() {
+            const list = getFilteredHistory();
+            if (list.length === 0) { showToast('沒有可匯出的記錄'); return; }
+
+            let csv = '\uFEFF單號,日期,分店,同事,分類,產品編號,產品名稱,單位,落單數量,實出數量,狀態,備註\n';
+            list.forEach(o => {
+                o.items.forEach(item => {
+                    const shipped = item.shippedQty !== undefined ? item.shippedQty : '';
+                    const row = [
+                        o.id, o.date, o.branch, o.staff, item.category,
+                        item.code, `"${item.name}"`, item.unit, item.qty, shipped,
+                        o.status, `"${o.note || ''}"`
+                    ];
+                    csv += row.join(',') + '\n';
                 });
             });
-            return [...map.values()].sort((a, b) => b.totalQty - a.totalQty);
-        }
 
-        function renderItemStatsTable(filteredOrders = null) {
-            const base = filteredOrders || getFilteredOrders();
-            const rows = computeItemStats(base);
-            const tbody = document.getElementById('statsTableBody');
-            if (!rows.length) {
-                tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-stone-400">暫無統計資料</td></tr>`;
-                return;
-            }
-            tbody.innerHTML = rows.map(r => `
-                <tr>
-                    <td class="py-2 px-3 text-stone-500 whitespace-nowrap">${escapeHtml(r.category)}</td>
-                    <td class="py-2 px-3 font-bold text-stone-800">${escapeHtml(r.name)}</td>
-                    <td class="py-2 px-3 text-stone-500 whitespace-nowrap">${escapeHtml(r.unit)}</td>
-                    <td class="py-2 px-3 text-right font-extrabold text-caramel-700">${r.totalQty}</td>
-                </tr>
-            `).join('');
-        }
-
-        function exportStatsCSV() {
-            const rows = computeItemStats(getFilteredOrders());
-            if (!rows.length) { toast('暫無統計資料可匯出', 'warn'); return; }
-            downloadCSV(
-                ['分類', '貨品名稱', '單位', '歷史總落貨數量'],
-                rows.map(r => [r.category, r.name, r.unit, r.totalQty]),
-                `酥妃皇后-歷史落貨統計_${todayISO()}.csv`
-            );
-        }
-
-        function jumpToVerify(id) {
-            currentVerifyOrderId = id;
-            switchTab('verify');
-        }
-
-        function copyOrderById(id) {
-            const o = orders.find(x => x.id === id);
-            if (o) copyText(buildOrderText(o), '已複製歷史訂單文字');
-        }
-
-        function resendOrderWhatsApp(id) {
-            const o = orders.find(x => x.id === id);
-            if (!o) return;
-            const phone = (settings.whatsappPhone || '').replace(/[^\d]/g, '');
-            const url = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(buildOrderText(o))}` : `https://wa.me/?text=${encodeURIComponent(buildOrderText(o))}`;
-            window.open(url, '_blank');
-        }
-
-        function deleteOrderById(id) {
-            orders = orders.filter(x => x.id !== id);
-            saveOrders();
-            updatePendingBadge();
-            renderHistoryAndStats();
-            toast(`已刪除訂單 ${id}`, 'ok');
-        }
-
-        // ================= 設定與工具 =================
-        function openSettingsModal() {
-            document.getElementById('cfgWhatsapp').value = settings.whatsappPhone || '';
-            document.getElementById('cfgSheetsUrl').value = settings.sheetsUrl || DEFAULT_SHEETS_URL;
-            document.getElementById('settingsModal').classList.remove('hidden');
-        }
-
-        function saveSettings() {
-            settings.whatsappPhone = document.getElementById('cfgWhatsapp').value.replace(/[^\d]/g, '');
-            settings.sheetsUrl = document.getElementById('cfgSheetsUrl').value.trim() || DEFAULT_SHEETS_URL;
-            saveSettingsStorage();
-            closeModal('settingsModal');
-            toast('設定已儲存', 'ok');
-        }
-
-        function resetAllLocalData() {
-            localStorage.removeItem(KEYS.DRAFT);
-            localStorage.removeItem(KEYS.ORDERS);
-            localStorage.removeItem(KEYS.SETTINGS);
-            localStorage.removeItem(KEYS.STAFF);
-            draft = { branch: '上環', date: todayISO(), staff: '', note: '', quantities: {} };
-            orders = [];
-            settings = { whatsappPhone: '', sheetsUrl: DEFAULT_SHEETS_URL };
-            recentStaff = [];
-            currentVerifyOrderId = null;
-
-            setBranch('上環', false);
-            document.getElementById('orderDate').value = todayISO();
-            document.getElementById('staffName').value = '';
-            document.getElementById('orderNote').value = '';
-            renderRecentStaff();
-            renderCategoryTabs();
-            renderCatalog();
-            updateOrderSummary();
-            updatePendingBadge();
-            closeModal('settingsModal');
-            toast('已重設全部本機資料', 'ok');
-        }
-
-        function copyAppsScript() {
-            const code = `function doPost(e) {
-  try {
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var payload = JSON.parse(e.postData.contents);
-    var action = payload.action || 'create_order';
-    var order = payload.order || payload;
-
-    var orderSheet = ss.getSheetByName('落貨紀錄') || ss.insertSheet('落貨紀錄');
-    if (orderSheet.getLastRow() === 0) {
-      orderSheet.appendRow(['提交時間', '單號', '狀態', '分店', '落貨日子', '落貨同事', '分類', '貨品名稱', '落貨數量', '實出數量', '單位', '備註']);
-    }
-
-    var now = new Date();
-    (order.items || []).forEach(function(item) {
-      orderSheet.appendRow([
-        now, order.id || '', order.status || '待核對出貨',
-        order.branch || '', order.date || '', order.staff || '',
-        item.category || '', item.name || '', item.qty || 0,
-        item.actualQty !== undefined ? item.actualQty : (item.qty || 0),
-        item.unit || '', order.note || ''
-      ]);
-    });
-
-    if (action === 'verify_order') {
-      var vSheet = ss.getSheetByName('核對出貨') || ss.insertSheet('核對出貨');
-      if (vSheet.getLastRow() === 0) {
-        vSheet.appendRow(['核對時間', '單號', '分店', '落貨日子', '落貨同事', '貨品名稱', '落貨數量', '實出數量', '差異', '已點收']);
-      }
-      (order.items || []).forEach(function(item) {
-        var actual = Number(item.actualQty || 0);
-        var qty = Number(item.qty || 0);
-        vSheet.appendRow([
-          now, order.id || '', order.branch || '', order.date || '', order.staff || '',
-          item.name || '', qty, actual, actual - qty, item.checked ? '是' : '否'
-        ]);
-      });
-    }
-
-    return ContentService.createTextOutput(JSON.stringify({ status: 'ok' })).setMimeType(ContentService.MimeType.JSON);
-  } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: err.toString() })).setMimeType(ContentService.MimeType.JSON);
-  }
-}`;
-            copyText(code, '已複製完整 Apps Script 程式碼');
-        }
-
-        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
-
-        function copyText(text, msg) {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.focus();
-            ta.select();
-            try { document.execCommand('copy'); toast(msg, 'ok'); }
-            catch (e) { toast('複製失敗', 'err'); }
-            document.body.removeChild(ta);
-        }
-
-        function downloadCSV(headers, rows, filename) {
-            const csv = '\uFEFF' + [headers, ...rows]
-                .map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','))
-                .join('\n');
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = filename;
-            document.body.appendChild(a);
+            a.download = `酥妃皇后落貨月結_${document.getElementById('filter-start-date').value}_至_${document.getElementById('filter-end-date').value}.csv`;
             a.click();
-            document.body.removeChild(a);
             URL.revokeObjectURL(url);
-            toast('已匯出 CSV', 'ok');
+            showToast('已匯出 CSV 月結報表');
         }
 
-        function escapeHtml(s) {
-            return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        // ==================== 設定彈窗 ====================
+        function openSettingsModal() {
+            document.getElementById('modal-settings').classList.remove('hidden');
+            lucide.createIcons();
         }
-        function escapeAttr(s) { return String(s).replace(/'/g, "\\'"); }
+
+        function saveSettings() {
+            const url = document.getElementById('setting-gas-url').value.trim();
+            gasWebhookUrl = url;
+            localStorage.setItem('sophie_queen_gas_url', url);
+            closeModal('modal-settings');
+            showToast(url ? '已儲存 Google Sheets 串接網址' : '已清除 Google Sheets 網址');
+            if (url) syncFromGoogleSheets(false);
+        }
+
+        function copyShareLink() {
+            const urlInput = document.getElementById('setting-gas-url').value.trim() || gasWebhookUrl;
+            if (!urlInput) {
+                showToast('請先輸入 Google Apps Script 網址');
+                return;
+            }
+            const baseUrl = window.location.href.split('?')[0];
+            const shareUrl = `${baseUrl}?gas=${encodeURIComponent(urlInput)}`;
+            const temp = document.createElement('textarea');
+            temp.value = shareUrl;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('已複製共用連結！同事打開即可直接睇到全部記錄');
+        }
+
+        function copyGasCode() {
+            const code = document.getElementById('gas-code-snippet').textContent;
+            const temp = document.createElement('textarea');
+            temp.value = code;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('已複製 Google Apps Script 程式碼');
+        }
+
+        // ==================== 通用工具 ====================
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
 
         let toastTimer = null;
-        function toast(msg, type = 'ok') {
-            const el = document.getElementById('toast');
-            const icon = document.getElementById('toastIcon');
-            document.getElementById('toastText').textContent = msg;
-            icon.className = type === 'ok' ? 'fa-solid fa-circle-check text-green-400'
-                : type === 'warn' ? 'fa-solid fa-circle-exclamation text-amber-400'
-                : type === 'loading' ? 'fa-solid fa-spinner fa-spin text-caramel-200'
-                : 'fa-solid fa-circle-xmark text-red-400';
-            el.classList.remove('opacity-0', '-translate-y-2');
-            el.classList.add('opacity-100', 'translate-y-0');
-            clearTimeout(toastTimer);
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('opacity-0');
+            if (toastTimer) clearTimeout(toastTimer);
             toastTimer = setTimeout(() => {
-                el.classList.add('opacity-0', '-translate-y-2');
-                el.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0');
             }, 2500);
         }
     </script>
