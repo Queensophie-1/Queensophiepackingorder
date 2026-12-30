@@ -197,6 +197,12 @@
                         </select>
                     </div>
                 </div>
+                <div class="flex items-center justify-between pt-1">
+                    <button type="button" onclick="clearDateFilter()" class="text-[11px] text-brand-600 hover:text-brand-800 underline font-medium">
+                        顯示全部日期記錄
+                    </button>
+                    <span id="cloud-sync-hint" class="text-[11px] text-gray-500">尚未同步雲端</span>
+                </div>
             </div>
 
             <!-- 記錄統計小卡 -->
@@ -930,8 +936,18 @@ function doGet(e) {
         }
 
         // ==================== 歷史記錄與篩選 ====================
+        function clearDateFilter() {
+            document.getElementById('filter-start-date').value = '';
+            document.getElementById('filter-end-date').value = '';
+            document.getElementById('filter-branch').value = '全部';
+            renderHistory();
+            showToast('已清除日期與分店篩選，顯示全部記錄');
+        }
+
         async function syncFromGoogleSheets(silent = false) {
+            const hintEl = document.getElementById('cloud-sync-hint');
             if (!gasWebhookUrl) {
+                if (hintEl) hintEl.textContent = '未設定雲端網址';
                 if (!silent) showToast('請先於右上角「雲端設定」輸入 Google Sheets 網址');
                 return;
             }
@@ -940,14 +956,19 @@ function doGet(e) {
                 btn.disabled = true;
                 btn.innerHTML = `<span class="animate-spin inline-block w-3.5 h-3.5 border-2 border-brand-600 border-t-transparent rounded-full"></span><span>同步中...</span>`;
             }
+            if (hintEl) hintEl.textContent = '正在連線 Google Sheets...';
             try {
                 const res = await fetch(gasWebhookUrl);
                 const data = await res.json();
                 if (data.status === 'ok' && Array.isArray(data.orders)) {
-                    // 合併雲端與本地記錄，避免雲端尚未寫入完成或回傳空資料時覆蓋本機記錄
+                    // 合併雲端與本地記錄，並統一日期格式為 YYYY-MM-DD 避免篩選漏單
                     const mergedMap = new Map();
-                    data.orders.forEach(o => mergedMap.set(o.id, o));
+                    data.orders.forEach(o => {
+                        o.date = normalizeDateStr(o.date);
+                        mergedMap.set(o.id, o);
+                    });
                     orderHistory.forEach(localOrder => {
+                        localOrder.date = normalizeDateStr(localOrder.date);
                         if (!mergedMap.has(localOrder.id)) {
                             mergedMap.set(localOrder.id, localOrder);
                         }
@@ -956,18 +977,25 @@ function doGet(e) {
                     orderHistory.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
                     localStorage.setItem('sophie_queen_orders', JSON.stringify(orderHistory));
                     renderHistory();
+                    if (hintEl) {
+                        const nowStr = new Date().toLocaleTimeString('zh-HK', { hour: '2-digit', minute: '2-digit' });
+                        hintEl.textContent = `最後同步 ${nowStr}（雲端 ${data.orders.length} 筆）`;
+                    }
                     if (!silent) {
                         if (data.orders.length === 0) {
                             showToast('雲端目前未有記錄，已保留本機記錄（請確認試算表已有資料）');
                         } else {
-                            showToast(`已從雲端同步 ${data.orders.length} 筆記錄（共顯示 ${orderHistory.length} 筆）`);
+                            showToast(`已從雲端同步 ${data.orders.length} 筆記錄`);
                         }
                     }
                 } else {
-                    if (!silent) showToast('同步失敗：請確認 Apps Script 已更新並重新部署');
+                    if (hintEl) hintEl.textContent = '同步格式異常';
+                    if (!silent) showToast('雲端回傳格式異常，請檢查 Apps Script 部署');
                 }
             } catch (err) {
-                if (!silent) showToast('無法連線至 Google Sheets，請檢查網址或部署權限');
+                console.error('同步雲端失敗', err);
+                if (hintEl) hintEl.textContent = '無法連線至 Google Sheets';
+                if (!silent) showToast('無法連線至 Google Sheets，請確認部署權限為「所有人」');
             } finally {
                 if (btn) {
                     btn.disabled = false;
@@ -977,14 +1005,33 @@ function doGet(e) {
             }
         }
 
+        function normalizeDateStr(dateVal) {
+            if (!dateVal) return '';
+            const s = String(dateVal).trim();
+            // 若已是 YYYY-MM-DD 開頭（包括 ISO 時間字串如 2026-12-31T00:00:00.000Z）
+            const isoMatch = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+            if (isoMatch) {
+                return `${isoMatch[1]}-${isoMatch[2].padStart(2, '0')}-${isoMatch[3].padStart(2, '0')}`;
+            }
+            const parsed = new Date(s);
+            if (!isNaN(parsed.getTime())) {
+                const yyyy = parsed.getFullYear();
+                const mm = String(parsed.getMonth() + 1).padStart(2, '0');
+                const dd = String(parsed.getDate()).padStart(2, '0');
+                return `${yyyy}-${mm}-${dd}`;
+            }
+            return s;
+        }
+
         function getFilteredHistory() {
             const start = document.getElementById('filter-start-date').value;
             const end = document.getElementById('filter-end-date').value;
             const branch = document.getElementById('filter-branch').value;
 
             return orderHistory.filter(o => {
-                if (start && o.date < start) return false;
-                if (end && o.date > end) return false;
+                const normDate = normalizeDateStr(o.date);
+                if (start && normDate < start) return false;
+                if (end && normDate > end) return false;
                 if (branch !== '全部' && o.branch !== branch) return false;
                 return true;
             });
