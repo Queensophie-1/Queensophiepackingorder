@@ -524,15 +524,15 @@ function doGet(e) {
             { code: 'DR07', category: '飲品', name: '蜂蜜綠茶 (1箱12)', unit: '箱' },
             { code: 'DR08', category: '飲品', name: '檸檬紅茶 (1箱12)', unit: '箱' },
 
-            // 套裝：單盒
-            { code: 'ST01', category: '套裝：單盒', name: '12件吉拿棒套裝', unit: '盒' },
-            { code: 'ST02', category: '套裝：單盒', name: '40件吉拿棒套裝', unit: '盒' },
-            { code: 'ST03', category: '套裝：單盒', name: '8件扁牛角套裝', unit: '盒' },
-            { code: 'ST04', category: '套裝：單盒', name: '40件扁牛角套裝', unit: '盒' },
-            { code: 'ST05', category: '套裝：單盒', name: '6件千層窩夫套裝', unit: '盒' },
+            // 套裝
+            { code: 'ST01', category: '套裝', name: '12件吉拿棒套裝', unit: '盒' },
+            { code: 'ST02', category: '套裝', name: '40件吉拿棒套裝', unit: '盒' },
+            { code: 'ST03', category: '套裝', name: '8件扁牛角套裝', unit: '盒' },
+            { code: 'ST04', category: '套裝', name: '40件扁牛角套裝', unit: '盒' },
+            { code: 'ST05', category: '套裝', name: '6件千層窩夫套裝', unit: '盒' },
         ];
 
-        const CATEGORIES = ['全部', '紙/膠袋', '紙盒', '其他', '曲奇/蛋卷', '飲品', '套裝：單盒', '已選項目'];
+        const CATEGORIES = ['全部', '紙/膠袋', '紙盒', '其他', '曲奇/蛋卷', '飲品', '套裝', '已選項目'];
 
         // 若想全部人打開原連結即直接連線，可把部署後的網址貼在這裡：
         const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbyU-ZaUd7G9bRof03_ggPuMT6wQFT6ggmpRUiJnu77LjCMpK6VmqbPHw_Zjyx-b98G72Q/exec';
@@ -944,10 +944,25 @@ function doGet(e) {
                 const res = await fetch(gasWebhookUrl);
                 const data = await res.json();
                 if (data.status === 'ok' && Array.isArray(data.orders)) {
-                    orderHistory = data.orders;
+                    // 合併雲端與本地記錄，避免雲端尚未寫入完成或回傳空資料時覆蓋本機記錄
+                    const mergedMap = new Map();
+                    data.orders.forEach(o => mergedMap.set(o.id, o));
+                    orderHistory.forEach(localOrder => {
+                        if (!mergedMap.has(localOrder.id)) {
+                            mergedMap.set(localOrder.id, localOrder);
+                        }
+                    });
+                    orderHistory = Array.from(mergedMap.values());
+                    orderHistory.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
                     localStorage.setItem('sophie_queen_orders', JSON.stringify(orderHistory));
                     renderHistory();
-                    if (!silent) showToast(`已從雲端同步 ${data.orders.length} 筆記錄`);
+                    if (!silent) {
+                        if (data.orders.length === 0) {
+                            showToast('雲端目前未有記錄，已保留本機記錄（請確認試算表已有資料）');
+                        } else {
+                            showToast(`已從雲端同步 ${data.orders.length} 筆記錄（共顯示 ${orderHistory.length} 筆）`);
+                        }
+                    }
                 } else {
                     if (!silent) showToast('同步失敗：請確認 Apps Script 已更新並重新部署');
                 }
